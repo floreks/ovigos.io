@@ -1,62 +1,717 @@
-<html><head>
-    <title>Ovigos</title>
-    <meta charset="utf-8">
-    <link href="styles/index.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono" rel="stylesheet" type="text/css">
-    <link rel="shortcut icon" type="image/png" href="favicon.png"/>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Sebastian Florek. Kubernetes Dashboard core maintainer for ten years and SIG-UI co-lead. He builds infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sebastian Florek · Senior platform engineer, Kubernetes and agent infrastructure">
+<meta property="og:description" content="Sebastian Florek. Kubernetes Dashboard core maintainer for ten years and SIG-UI co-lead. He builds infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on.">
+<meta property="og:url" content="https://www.ovigos.io/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.png">
+<title>Sebastian Florek · Senior platform engineer, Kubernetes and agent infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#000;color:#EDEEF2;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:#000}
+a{color:#EDEEF2}a:hover{color:#ffffff}
+::selection{background:oklch(0.70 0.15 250 / .45);color:#fff}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:3px;border-radius:6px}
+
+.root{--blue:oklch(0.72 0.15 250);--cyan:oklch(0.80 0.12 210);--rose:oklch(0.70 0.18 15);--amber:oklch(0.82 0.15 75);--violet:oklch(0.70 0.18 295);--green:oklch(0.84 0.17 150);--pink:oklch(0.76 0.16 340);--fg:#EDEEF2;--mute:rgba(237,238,242,.7);--line:rgba(255,255,255,.09);--orbit:210px;--vel:0}
+.mono{font-family:'Geist Mono',ui-monospace,'SFMono-Regular',Menlo,monospace}
+.display{font-family:'Bricolage Grotesque','Geist',system-ui,sans-serif}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+
+/* glass: lit edge on top, accent picked up at the bottom, colored shadow underneath */
+.glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 40%,rgba(255,255,255,.035));backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 0 0 1px rgba(255,255,255,.02),inset 0 -22px 34px -28px color-mix(in oklab,var(--accent,#fff) 34%,transparent),0 30px 80px -36px #000,0 28px 70px -48px color-mix(in oklab,var(--accent,#8af) 60%,transparent)}
+.glass::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 62%,var(--accent,#fff) 72%,oklch(0.85 0.12 200) 78%,oklch(0.8 0.15 330) 84%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .6s;pointer-events:none}
+.glass:hover::before{opacity:.9;animation:ang 4s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ang{to{--ang:360deg}}
+.sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:radial-gradient(300px circle at var(--px,50%) var(--py,-40%),rgba(255,255,255,.1),transparent 65%);opacity:0;transition:opacity .45s}
+.glass:hover .sheen{opacity:1}
+.sheen::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:rotate(18deg);transition:left 1.1s cubic-bezier(.2,.8,.2,1)}
+.glass:hover .sheen::after{left:130%}
+.tiltable{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.magnetic{translate:var(--tx,0px) var(--ty,0px);transition:translate .3s cubic-bezier(.2,.8,.2,1),transform .3s,box-shadow .4s,background .3s}
+
+/* ambient */
+.spot,.spot2{position:fixed;border-radius:50%;pointer-events:none;z-index:0;mix-blend-mode:screen;transform:translate3d(var(--mx,-999px),var(--my,-999px),0)}
+.spot{left:-170px;top:-170px;width:340px;height:340px;background:radial-gradient(closest-side,rgba(180,205,255,.22),rgba(150,120,255,.08) 50%,transparent 75%)}
+.spot2{left:-260px;top:-260px;width:520px;height:520px;background:radial-gradient(closest-side,rgba(150,130,255,.09),transparent 70%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.45}
+.grain{position:fixed;inset:-24px;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:overlay}
+.section{position:relative;z-index:1;padding:120px 24px}
+.wrap{max-width:1280px;margin:0 auto;position:relative;display:flex;flex-direction:column;gap:48px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:40px 64px;align-items:end}
+.col{display:flex;flex-direction:column;gap:28px}
+.chapter{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-family:'Geist Mono',monospace}
+.chapter b{color:var(--accent);font-weight:500}
+.chapter i{flex:0 0 56px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+.h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(38px,5.2vw,80px);line-height:.98;letter-spacing:-.035em;font-weight:600;margin:0;text-wrap:balance;text-shadow:calc(var(--vel) * -7px) 0 oklch(0.8 0.14 200 / calc(var(--vel) * .7)),calc(var(--vel) * 7px) 0 oklch(0.72 0.2 15 / calc(var(--vel) * .7));transition:text-shadow .35s}
+.h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;font-weight:600;margin:0}
+.lede{font-size:clamp(17px,1.3vw,19px);line-height:1.65;color:var(--mute);margin:0;max-width:60ch;text-wrap:pretty}
+.lede strong{color:var(--fg);font-weight:500}
+.horizon{position:relative;height:1px;margin:0 auto;width:min(1200px,92%);background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 24px 2px var(--accent);opacity:.7}
+.horizon::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(90deg,transparent 42%,#fff 50%,transparent 58%);background-size:300% 100%;background-position:100% 0;opacity:0}
+.eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pill{font-family:'Geist Mono',monospace;font-size:12px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.03)}
+.pill--on{color:var(--fg);border-color:var(--accent)}
+.pr{position:relative;font-family:'Geist Mono',monospace;font-size:12px;color:var(--accent);text-decoration:none;padding:6px 0;min-height:32px;display:inline-flex;align-items:center}
+.pr:hover{color:#fff;text-shadow:0 0 12px var(--accent)}
+[data-tip]{position:relative}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:240px;padding:8px 12px;border-radius:10px;background:rgba(14,16,22,.96);border:1px solid rgba(255,255,255,.16);color:#EDEEF2;font-family:'Geist',system-ui,sans-serif;font-size:13px;line-height:1.4;font-weight:400;letter-spacing:0;text-transform:none;text-shadow:none;text-align:left;white-space:normal;z-index:30;pointer-events:none;box-shadow:0 12px 30px -10px #000}
+.textlink{font-family:'Geist Mono',monospace;font-size:14px;color:var(--accent);display:inline-flex;gap:8px;align-items:center;min-height:44px}
+
+/* nav + rail */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;border-radius:999px;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 18px;background:rgba(8,8,12,.62);transition:padding .4s,background .4s,top .4s}
+.nav--compact{padding:3px 10px 3px 14px;background:rgba(5,5,8,.86);top:12px}
+.navlink{position:relative;font-size:13px;color:var(--mute);text-decoration:none;padding:10px 11px;border-radius:999px;transition:color .3s,background .3s,padding .4s}
+.navlink:hover{color:#fff;background:rgba(255,255,255,.07)}
+.navlink::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;border-radius:2px;background:var(--navacc,#fff);transform:scaleX(0);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px var(--navacc,#fff)}
+.navlink.on{color:#fff}
+.navlink.on::after{transform:scaleX(1)}
+.logo{font-weight:700;letter-spacing:-.04em;font-size:18px;text-decoration:none;margin-right:8px;min-height:44px;display:inline-flex;align-items:center}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan),var(--rose),var(--pink),var(--violet),var(--amber),var(--green));box-shadow:0 0 12px rgba(160,190,255,.6)}
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:2px}
+.raildot{position:relative;width:32px;height:32px;display:grid;place-items:center;text-decoration:none}
+.raildot i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.raildot.on i{width:8px;height:22px;border-radius:6px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.raildot:hover i{background:#fff}
+.raildot span{position:absolute;right:34px;top:50%;transform:translate(8px,-50%);opacity:0;pointer-events:none;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(10,10,14,.9);border:1px solid var(--line);padding:5px 9px;border-radius:8px;white-space:nowrap;transition:all .3s}
+.raildot:hover span,.raildot:focus-visible span{opacity:1;transform:translate(0,-50%)}
+
+/* hero */
+.name{font-size:clamp(64px,11vw,176px);line-height:.84;letter-spacing:-.055em;font-weight:700;margin:0;position:relative;display:inline-block}
+.name::before,.name::after{content:attr(data-text);position:absolute;inset:0;mix-blend-mode:screen;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
+.name::before{color:oklch(0.8 0.14 200)}
+.name::after{color:oklch(0.72 0.2 15)}
+.name:hover::before{opacity:.85;transform:translate(-4px,1px)}
+.name:hover::after{opacity:.85;transform:translate(4px,-1px)}
+.rise{animation:rise 1.3s cubic-bezier(.16,.84,.24,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.14);transition:transform .3s,box-shadow .4s,background .3s,opacity .3s;font-family:inherit}
+.btn-primary{background:#EDEEF2;color:#000}
+.btn-primary:hover{color:#000;box-shadow:0 10px 40px -6px rgba(160,190,255,.55)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--fg);border-color:color-mix(in oklab,var(--accent,#fff) 45%,rgba(255,255,255,.14))}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn[disabled]{opacity:.45;cursor:default}
+
+.orbit{position:relative;width:calc(var(--orbit) * 2 + 130px);height:calc(var(--orbit) * 2 + 130px);display:grid;place-items:center;flex:0 0 auto}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.ring-a{inset:65px;border-color:rgba(140,170,255,.2);box-shadow:inset 0 0 60px rgba(120,150,255,.06),0 0 60px rgba(120,150,255,.05)}
+.ring-b{inset:0;border-style:dashed;border-color:rgba(255,255,255,.06);animation:spin 120s linear infinite reverse}
+.ring-c{inset:130px;border-color:rgba(255,255,255,.05)}
+.carousel{position:absolute;inset:0;animation:spin 48s linear infinite}
+.orbit:hover .carousel,.orbit:hover .pod svg{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes unspin{to{transform:rotate(-360deg)}}
+.podslot{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform 1.4s cubic-bezier(.3,.9,.2,1)}
+.spokes{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.orbit--wheel .spokes{opacity:.75}
+.orbit--wheel .podslot{transition-duration:2.4s}
+.pod{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border:0;padding:0;cursor:grab;background:transparent;color:var(--pc);touch-action:none;transition:transform .5s cubic-bezier(.2,.9,.2,1.2),filter .5s,opacity .5s}
+.pod svg{width:100%;height:100%;display:block;overflow:visible;animation:unspin 48s linear infinite;pointer-events:none}
+.pod .shell{fill:url(#podglass);stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.pod .face-t{fill:currentColor;opacity:.55}.pod .face-l{fill:currentColor;opacity:.25}.pod .face-r{fill:currentColor;opacity:.12}
+.pod .edges{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;opacity:.9}
+.pod--running{--pc:oklch(0.74 0.15 252)}
+.pod--running:hover{transform:scale(1.18);filter:drop-shadow(0 0 14px oklch(0.72 0.15 250))}
+.pod--terminating{--pc:oklch(0.66 0.21 25);transform:scale(.4);filter:drop-shadow(0 0 18px oklch(0.62 0.21 25));cursor:default}
+.pod--pending{--pc:oklch(0.82 0.15 75);animation:pulse .5s ease-in-out infinite alternate;cursor:default}
+.pod--evicted{--pc:oklch(0.82 0.15 75);transform:translate(var(--fx,0px),var(--fy,0px)) scale(.3) rotate(220deg);opacity:0;transition:transform .8s cubic-bezier(.2,.6,.3,1),opacity .8s;cursor:default}
+.pod--crash{--pc:oklch(0.66 0.21 25);animation:crash .35s steps(2) infinite;cursor:default;filter:drop-shadow(0 0 12px oklch(0.62 0.21 25))}
+@keyframes crash{50%{transform:scale(.8) translateY(3px);opacity:.5}}
+@keyframes pulse{from{transform:scale(.72);opacity:.6}to{transform:scale(1);opacity:1}}
+.core{position:relative;width:200px;height:200px;border-radius:50%;display:grid;place-items:center;text-align:center;transition:transform 1.6s cubic-bezier(.3,.9,.2,1)}
+.orbit--wheel .core{transform:scale(.42)}
+.core::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(closest-side,oklch(0.72 0.15 250 / .28),transparent);z-index:-1;animation:breathe 5s ease-in-out infinite}
+.core--crash::after{background:radial-gradient(closest-side,oklch(0.62 0.21 25 / .4),transparent);animation-duration:.6s}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.6}}
+
+/* shared blocks */
+.dots{display:flex;gap:7px}.dots span{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.13)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;min-height:56px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0 32px}
+.stats.wide{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.stat{display:flex;flex-direction:column;gap:4px;padding:18px 0;border-top:1px solid var(--line);font-family:'Geist Mono',monospace}
+.stat b{font-size:20px;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute);line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+@media (max-width:1020px){.four{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:560px){.four{grid-template-columns:minmax(0,1fr) !important}}
+.card{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;background:rgba(10,12,16,.55)}
+.card h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;font-size:15px;line-height:1.6;color:var(--mute);text-wrap:pretty}
+.card .yr{font-family:'Geist Mono',monospace;font-size:12px;color:var(--accent)}
+.prs{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:auto}
+
+/* dashboard */
+.era{border-radius:20px;padding:24px;border:1px solid var(--line);background:rgba(12,12,16,.7);display:flex;flex-direction:column;gap:10px}
+.era .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:44px;line-height:1;color:var(--accent)}
+.era p{margin:0;font-size:15px;line-height:1.6;color:var(--mute)}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;height:220px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;border:0;background:transparent;padding:0;color:inherit;font:inherit;cursor:default;border-radius:8px}
+.bar .v{font-family:'Geist Mono',monospace;font-size:12px;color:var(--mute)}
+.bar .b{width:100%;border-radius:6px 6px 2px 2px;background:color-mix(in oklab,var(--accent) 35%,transparent);transform-origin:bottom;transition:background .3s,box-shadow .3s}
+.bar--hi .b{background:var(--accent);box-shadow:0 0 22px -4px var(--accent)}
+.bar:hover .b,.bar:focus-visible .b{background:#fff;box-shadow:0 0 22px -2px #fff}
+.bar .y{font-family:'Geist Mono',monospace;font-size:11px;color:var(--mute)}
+@keyframes growbar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.archive{font-family:'Geist Mono',monospace;font-size:13px;line-height:1.6;padding:12px 16px;border-radius:12px;border:1px solid oklch(0.70 0.18 15 / .5);background:oklch(0.70 0.18 15 / .08);color:var(--fg);animation:rise .6s cubic-bezier(.16,.84,.24,1) both}
+.diagram{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center}
+.dnode{border-radius:14px;padding:14px 18px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-family:'Geist Mono',monospace;font-size:13px;display:flex;flex-direction:column;gap:4px;min-width:120px}
+.dnode small{color:var(--mute);font-size:11px}
+.dnode--gw{border-color:oklch(0.70 0.18 15 / .6);background:oklch(0.70 0.18 15 / .1);box-shadow:0 0 30px -10px var(--rose)}
+.darrow{color:var(--mute);font-family:'Geist Mono',monospace}
+
+/* option buttons */
+
+/* plural sims */
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.metric{display:grid;grid-template-columns:minmax(120px,200px) 1fr 64px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.metric .lbl{font-size:14px;color:var(--fg)}
+.metric .bars{display:flex;flex-direction:column;gap:6px}
+.mbar{height:18px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-family:'Geist Mono',monospace;font-size:11px;white-space:nowrap;transform-origin:left}
+.mbar--before{background:rgba(255,255,255,.1);color:var(--mute)}
+.mbar--after{background:var(--violet);color:#000;box-shadow:0 0 18px -4px var(--violet)}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.metric .delta{font-family:'Geist Mono',monospace;font-size:14px;color:var(--green);text-align:right}
+.race{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.lane{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px;gap:14px;align-items:center;font-family:'Geist Mono',monospace;font-size:12px;color:var(--mute)}
+.track{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.runner{position:absolute;inset:0;border-radius:6px;transform-origin:left;transform:scaleX(0)}
+.runner--before{background:rgba(255,255,255,.45)}
+.runner--after{background:var(--violet);box-shadow:0 0 14px var(--violet)}
+.race--run .runner{transform:scaleX(1)}
+.race--run .runner--before{animation:growx 2.49s linear both}
+.race--run .runner--after{animation:growx 1.24s linear both}
+.lane .t{text-align:right;color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* timeline */
+.tline{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--amber),var(--rose),var(--pink),var(--cyan));box-shadow:0 0 18px -2px var(--amber);transform-origin:left}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.job{border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;background:rgba(10,12,16,.55)}
+.job .when{font-family:'Geist Mono',monospace;font-size:12px;color:var(--accent)}
+.job h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.job .role{font-size:13px;color:var(--mute);font-family:'Geist Mono',monospace;line-height:1.5;min-height:40px}
+.job p{margin:0;font-size:15px;line-height:1.6;color:var(--mute);text-wrap:pretty}
+.density{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:12px;min-height:102px}
+.density span{height:26px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-family:'Geist Mono',monospace;font-size:12px;color:#000;font-weight:500;transform-origin:left}
+
+/* stack */
+.stage3d{perspective:1600px;min-height:520px;display:grid;place-items:center}
+.plane-wrap{position:relative;width:min(340px,70vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-40deg);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.stage3d:hover .plane-wrap{transform:rotateX(50deg) rotateZ(-28deg)}
+.plane{position:absolute;inset:0;border-radius:30px;border:1px solid rgba(255,255,255,.2);transition:transform 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-end;padding:22px}
+.plane span{font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.l0{background:linear-gradient(135deg,oklch(0.70 0.18 15 / .4),oklch(0.70 0.18 15 / .06));transform:translateZ(0)}
+.l1{background:linear-gradient(135deg,oklch(0.80 0.12 210 / .42),oklch(0.80 0.12 210 / .06));transform:translateZ(60px)}
+.l2{background:linear-gradient(135deg,oklch(0.72 0.15 250 / .42),oklch(0.72 0.15 250 / .06));transform:translateZ(120px)}
+.l3{background:linear-gradient(135deg,oklch(0.82 0.15 75 / .4),oklch(0.82 0.15 75 / .06));transform:translateZ(180px)}
+.tier{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.tier .t{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tier .v{font-size:16px;line-height:1.6;color:var(--fg)}
+.says{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 48px}
+.says li{padding:16px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--mute)}
+.says li strong{color:var(--fg);font-weight:500}
+
+/* talks */
+.talks-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:32px 48px;align-items:start}
+.talk{display:grid;grid-template-columns:96px 1fr auto;gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:center;text-decoration:none;color:var(--fg);transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+.talk:hover{padding-left:12px;color:#fff}
+.talk .when{font-family:'Geist Mono',monospace;font-size:13px;color:var(--accent)}
+.talk h3{margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.talk p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+.talk .arrow{transition:transform .4s;color:var(--mute)}
+.talk:hover .arrow{transform:translate(4px,-4px);color:#fff}
+
+/* terminal */
+.term{border-radius:22px;overflow:hidden;cursor:text;display:block;background:rgba(6,8,10,.78)}
+.term-body{height:360px;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;overflow:hidden;font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:14px;line-height:1.6}
+.tl{white-space:pre-wrap;word-break:break-word;margin:0}
+.tl--cmd{color:#fff}.tl--cmd::before{content:"❯ ";color:var(--green)}
+.tl--dim{color:rgba(237,238,242,.6)} .tl--ok{color:oklch(0.86 0.17 150)} .tl--err{color:oklch(0.78 0.17 25)} .tl--out{color:#D2D5DE} .tl--warn{color:var(--amber)}
+.term-input-row{display:flex;align-items:center;gap:10px;padding:10px 24px;border-top:1px solid var(--line);font-family:'Geist Mono',monospace;font-size:14px}
+.term-input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:var(--green);caret-shape:block;min-height:44px;min-width:0}
+.term-input:focus-visible{outline:0}
+.term:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 0 0 1px oklch(0.84 0.17 150 / .5),0 0 60px -20px var(--green)}
+.link-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px;border-radius:20px;text-decoration:none;color:var(--fg);transition:transform .4s cubic-bezier(.2,.8,.2,1);background:rgba(10,12,14,.6)}
+.link-card:hover{transform:translateX(6px);color:#fff}
+.link-card .arrow{transition:transform .4s}
+.link-card:hover .arrow{transform:translate(4px,-4px)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:24px;align-items:stretch}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80;border-radius:16px;padding:14px 20px;font-size:14px;max-width:min(560px,90vw);animation:toast .5s cubic-bezier(.2,.9,.2,1.2) both;background:rgba(10,10,14,.86)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,20px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+.fps{position:fixed;left:18px;top:18px;z-index:90;font-family:'Geist Mono',monospace;font-size:12px;line-height:1.6;color:#7CFF9B;background:rgba(0,0,0,.85);border:1px dashed #7CFF9B;padding:8px 12px;border-radius:8px}
+.debug .glass{outline:1px dashed #7CFF9B;outline-offset:2px}
+.debug .glass::after{content:"glass · blur 26px";position:absolute;top:4px;right:10px;font-family:'Geist Mono',monospace;font-size:10px;color:#7CFF9B;pointer-events:none}
+.debug .section{outline:1px dotted rgba(124,255,155,.35);outline-offset:-6px}
+.debug .section::before{content:"#" attr(id) " · z-index 1";position:absolute;left:14px;top:10px;font-family:'Geist Mono',monospace;font-size:10px;color:#7CFF9B}
+.pulse-all .glass{animation:ok 1.1s ease-out}
+@keyframes ok{30%{box-shadow:0 0 0 2px var(--green),0 0 50px -6px var(--green)}}
+
+.acc-blue{--accent:oklch(0.72 0.15 250)}.acc-cyan{--accent:oklch(0.80 0.12 210)}.acc-rose{--accent:oklch(0.70 0.18 15)}.acc-amber{--accent:oklch(0.82 0.15 75)}.acc-violet{--accent:oklch(0.70 0.18 295)}.acc-green{--accent:oklch(0.84 0.17 150)}.acc-pink{--accent:oklch(0.76 0.16 340)}.acc-white{--accent:#ffffff}
+
+/* things that wait until they are on screen; skipped entirely when motion is off */
+@media (prefers-reduced-motion:no-preference){
+.grain{animation:grain 1.1s steps(5) infinite}
+@keyframes grain{20%{transform:translate(-9px,6px)}40%{transform:translate(7px,-11px)}60%{transform:translate(-5px,-7px)}80%{transform:translate(11px,9px)}}
+.bar .b{transform:scaleY(0)}
+.seen .bar .b{animation:growbar 1s cubic-bezier(.2,.8,.3,1.25) both}
+.mbar{transform:scaleX(0)}
+.seen .mbar{animation:growx 1.1s cubic-bezier(.2,.8,.2,1) both}
+.seen .mbar--after{animation-delay:.25s}
+.density span{transform:scaleX(0)}
+.seen .density span{animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
+.seen .job:nth-child(2) .density span{animation-delay:.2s}.seen .job:nth-child(3) .density span{animation-delay:.4s}.seen .job:nth-child(4) .density span{animation-delay:.6s}
+}
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion:no-preference){
+.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+@keyframes reveal{from{opacity:0;transform:translateY(60px) scale(.97)}to{opacity:1;transform:none}}
+.horizon{animation:hz linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes hz{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.7}}
+.horizon::after{animation:sweep linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
+@keyframes sweep{0%{background-position:100% 0;opacity:0}20%{opacity:.9}100%{background-position:0 0;opacity:0}}
+.drift{animation:drift linear both;animation-timeline:view();animation-range:cover}
+@keyframes drift{from{transform:translateY(-120px) scale(.9)}to{transform:translateY(160px) scale(1.15)}}
+.progress{animation:grow linear both;animation-timeline:scroll(root)}
+@keyframes grow{to{transform:scaleX(1)}}
+.tilt{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+@keyframes tilt{from{transform:perspective(1200px) rotateX(14deg) translateY(50px);opacity:.25}to{transform:none;opacity:1}}
+.orbit-exit{animation:orbitExit linear both;animation-timeline:view();animation-range:exit 10% exit 100%}
+@keyframes orbitExit{to{transform:translateY(140px) scale(.78);opacity:.15}}
+.fan > *{animation:fan linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+.fan > :nth-child(1){--fx:104%;--fr:-5deg}.fan > :nth-child(2){--fx:0%;--fr:0deg}.fan > :nth-child(3){--fx:-104%;--fr:5deg}
+@keyframes fan{from{transform:translateX(var(--fx)) rotate(var(--fr)) translateY(40px);opacity:.2}to{transform:none;opacity:1}}
+.tline{animation:tl linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
+@keyframes tl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.l1,.l2,.l3{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view();animation-range:entry 20% cover 55%}
+.l1{animation-name:z1}.l2{animation-name:z2}.l3{animation-name:z3}
+@keyframes z1{from{transform:translateZ(14px)}to{transform:translateZ(110px)}}
+@keyframes z2{from{transform:translateZ(28px)}to{transform:translateZ(220px)}}
+@keyframes z3{from{transform:translateZ(42px)}to{transform:translateZ(330px)}}
+}}
+@media (max-width:480px){.root{--orbit:104px}.pod{left:-22px;top:-22px;width:44px;height:44px}.chart{gap:3px}.bar .v{font-size:9px}.bar .y{font-size:9px}.lane{grid-template-columns:1fr 56px}.lane .track{grid-column:1 / -1;order:3}}
+@media (max-width:860px){.section{padding:88px 20px}.contact-grid,.talks-grid{grid-template-columns:minmax(0,1fr)}.rail,.spot,.spot2{display:none !important}.nav{max-width:calc(100vw - 24px)}.navlinks{overflow-x:auto;scrollbar-width:none;min-width:0}.navlink{white-space:nowrap}.root{--orbit:130px}.core{width:150px;height:150px}.tier{grid-template-columns:1fr;gap:6px}.talk{grid-template-columns:1fr auto;gap:6px 16px}.talk .when{grid-column:1 / -1}.side{display:none !important}.metric{grid-template-columns:1fr 56px}.metric .lbl{grid-column:1 / -1}.stage3d{min-height:440px}.term-body{height:300px}.code{font-size:12.5px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.wrap{gap:36px}.section{padding:64px 20px}.cards{gap:10px}.card{padding:18px 20px;gap:8px;border-radius:16px}.card h3{font-size:17px}.era{padding:16px 20px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.era .n{font-size:28px}.era p{flex-basis:100%}.job{padding:20px;gap:8px}.job .role{min-height:0}.density{min-height:0}.jobs{gap:10px}.wrap{gap:32px}.section{padding:48px 20px}.two{gap:24px}.stage3d{min-height:300px}.plane-wrap{width:52vw}.term-body{height:220px}.density{gap:4px;padding-top:6px}.density span{height:20px;font-size:11px}.compact .card{flex-direction:row;align-items:baseline;gap:12px;padding:14px 18px}.compact .card p,.compact .card .prs{display:none}.compact .card .yr{white-space:nowrap}.compact .card h3{font-size:16px}#top{padding-top:104px !important;padding-bottom:48px !important;min-height:0 !important}.fan > *{--fx:0% !important;--fr:0deg !important}.prs{flex-direction:column;align-items:flex-start;gap:0}.pr[data-tip]::after,.pr[data-tip]:hover::after,.pr[data-tip]:focus-visible::after{content:"· " attr(data-tip);position:static;transform:none;width:auto;max-width:none;padding:0 0 0 8px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--mute);font-family:'Geist',system-ui,sans-serif;font-size:12px;white-space:normal;text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<div id="level">
-    <div id="content">
-        <div id="gears">
-            <div id="gears-static"></div>
-            <div id="gear-system-1">
-                <div class="shadow" id="shadow15"></div>
-                <div id="gear15"></div>
-                <div class="shadow" id="shadow14"></div>
-                <div id="gear14"></div>
-                <div class="shadow" id="shadow13"></div>
-                <div id="gear13"></div>
-            </div>
-            <div id="gear-system-2">
-                <div class="shadow" id="shadow10"></div>
-                <div id="gear10"></div>
-                <div class="shadow" id="shadow3"></div>
-                <div id="gear3"></div>
-            </div>
-            <div id="gear-system-3">
-                <div class="shadow" id="shadow9"></div>
-                <div id="gear9"></div>
-                <div class="shadow" id="shadow7"></div>
-                <div id="gear7"></div>
-            </div>
-            <div id="gear-system-4">
-                <div class="shadow" id="shadow6"></div>
-                <div id="gear6"></div>
-                <div id="gear4"></div>
-            </div>
-            <div id="gear-system-5">
-                <div class="shadow" id="shadow12"></div>
-                <div id="gear12"></div>
-                <div class="shadow" id="shadow11"></div>
-                <div id="gear11"></div>
-                <div class="shadow" id="shadow8"></div>
-                <div id="gear8"></div>
-            </div>
-            <div class="shadow" id="shadow1"></div>
-            <div id="gear1"></div>
-            <div id="gear-system-6">
-                <div class="shadow" id="shadow5"></div>
-                <div id="gear5"></div>
-                <div id="gear2"></div>
-            </div>
-            <div class="shadow" id="shadowweight"></div>
-            <div id="chain-circle"></div>
-            <div id="chain"></div>
-            <div id="weight"></div>
-        </div>
-        <h1 class="title">Under construction...</h1>
-    </div>
+<noscript><p style="padding: 32px; font-family: system-ui, sans-serif">Sebastian Florek. Sebastian Florek. Kubernetes Dashboard core maintainer for ten years and SIG-UI co-lead. He builds infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on. This page needs JavaScript. Find me at <a href="https://github.com/floreks">github.com/floreks</a>.</p></noscript>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="root {{rootCls}}" dc-onMouseMove="{{onMove}}" dc-onMouseLeave="{{onLeave}}" style="position: relative; min-height: 100vh; overflow-x: clip; background: #000">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><linearGradient id="podglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"></stop><stop offset=".55" stop-color="#ffffff" stop-opacity=".04"></stop><stop offset="1" stop-color="#ffffff" stop-opacity=".12"></stop></linearGradient></defs></svg>
+
+<sc-if value="{{spotlight}}">
+<div class="spot2" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+</sc-if>
+<sc-if value="{{grain}}">
+<svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainf)"></rect></svg>
+</sc-if>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav glass acc-white {{navCls}}" aria-label="Sections" style="--navacc: {{navAcc}}">
+<a class="logo display" href="#top" dc-onClick="{{logoClick}}">sf<span style="color: var(--blue)">/</span></a>
+<div class="navlinks" style="display: flex; gap: 2px">
+<sc-for list="{{navs}}" as="nv">
+<a class="navlink {{nv.cls}}" href="{{nv.href}}">{{nv.label}}</a>
+</sc-for>
 </div>
+</nav>
+
+<nav class="rail" aria-label="Jump to section">
+<sc-for list="{{rail}}" as="rd">
+<a class="raildot {{rd.cls}}" href="{{rd.href}}" aria-label="{{rd.label}}" style="--c: {{rd.c}}"><i></i><span>{{rd.label}}</span></a>
+</sc-for>
+</nav>
+
+<header id="top" data-sec="top" class="section acc-blue" style="min-height: 920px; display: flex; align-items: center; padding-top: 140px; padding-bottom: 80px">
+<div class="orb drift" style="width: 620px; height: 620px; right: -120px; top: 80px; background: oklch(0.55 0.2 260)"></div>
+<div class="orb" style="width: 420px; height: 420px; left: -140px; bottom: -160px; background: oklch(0.5 0.16 250); opacity: .3"></div>
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; position: relative">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 30px; min-width: 0">
+<div class="chapter {{rise}}"><b>00</b><i></i>Senior platform engineer · Central Poland · remote</div>
+<h1 class="display {{rise}} d2" style="margin: 0; display: flex; flex-direction: column">
+<span class="name" data-text="Sebastian">Sebastian</span>
+<span class="name" data-text="Florek" style="padding-left: 0.6em">Florek</span>
+</h1>
+<p class="lede {{rise}} d3" style="max-width: 46ch"><strong>Ten-year Kubernetes Dashboard maintainer and SIG-UI co-lead.</strong> I build infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on.</p>
+<div class="{{rise}} d4" style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="pill">full-stack</span><span class="pill">kubernetes tooling</span><span class="pill">agent platforms</span><span class="pill">open-source maintainer</span>
+</div>
+<div class="{{rise}} d5" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a class="btn btn-primary magnetic" href="#plural">See the work
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+<a class="btn btn-ghost" href="https://github.com/floreks">github.com/floreks</a>
+</div>
+</div>
+
+<div class="orbit-exit" style="margin: 0 auto">
+<div class="orbit {{orbitCls}} {{rise}} d3">
+<div class="ring ring-b"></div>
+<div class="ring ring-a"></div>
+<div class="ring ring-c"></div>
+<div class="carousel" style="--k: {{orbitK}}">
+<svg class="spokes" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="oklch(0.74 0.15 252)" stroke-width="1.3" stroke-linecap="round">
+<path d="M18 0 L36 0 M11.22 14.07 L22.45 28.14 M-4 17.55 L-8.01 35.1 M-16.22 7.81 L-32.44 15.62 M-16.22 -7.81 L-32.44 -15.62 M-4 -17.55 L-8.01 -35.1 M11.22 -14.07 L22.45 -28.14"></path>
+<circle r="17"></circle>
+</svg>
+<sc-for list="{{pods}}" as="pod">
+<div class="podslot" style="transform: rotate({{pod.angle}}deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate({{pod.neg}}deg)">
+<button class="pod pod--{{pod.status}}" dc-onClick="{{pod.kill}}" dc-onPointerDown="{{pod.down}}" dc-onPointerUp="{{pod.up}}" aria-label="{{pod.label}}" title="{{pod.title}}" style="--fx: {{pod.fx}}px; --fy: {{pod.fy}}px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+</sc-for>
+</div>
+<div class="core glass {{coreCls}}">
+<div class="sheen"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center">
+<span class="mono" style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute)">control plane</span>
+<span class="display" style="font-size: 40px; font-weight: 600; letter-spacing: -.03em">{{ready}}</span>
+<span class="mono" style="font-size: 11px; color: var(--mute)">{{coreNote}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="horizon acc-cyan"></div>
+<section id="about" data-sec="about" class="section acc-cyan">
+<div class="orb drift" style="width: 520px; height: 520px; left: -160px; top: 120px; background: oklch(0.6 0.13 210); opacity: .32"></div>
+<div class="wrap">
+<div class="two" style="align-items: center">
+<div class="col reveal">
+<div class="chapter"><b>01</b><i></i>about</div>
+<h2 class="h2">From pixels to <span class="serif">Kubernetes API calls.</span></h2>
+<p class="lede">My first job was enterprise Java. Then came browser UI, and I kept moving down the stack: the Go API behind it, operators, a GitOps engine, a Terraform runner and a platform for AI agents. I still care most about boring reliability.</p>
+</div>
+</div>
+<div class="stats reveal" data-see="about">
+<div class="stat"><b>100M+</b><span>Docker Hub pulls, Kubernetes Dashboard</span></div>
+<div class="stat" aria-label="140 plus Kubernetes Dashboard releases"><b>{{n2}}</b><span>Dashboard releases</span></div>
+<div class="stat"><b>SIG-UI</b><span>co-lead until 2026</span></div>
+<div class="stat"><b>−50%</b><span>GitOps reconcile time, measured</span></div>
+<div class="stat"><b>{{n4}}</b><span>in software</span></div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-violet"></div>
+<section id="plural" data-sec="plural" class="section acc-violet">
+<div class="orb" style="width: 520px; height: 520px; left: 6%; top: -260px; background: oklch(0.6 0.13 210); opacity: .2"></div>
+<div class="orb drift" style="width: 620px; height: 620px; right: -120px; top: 60px; background: oklch(0.48 0.2 295); opacity: .4"></div>
+<div class="wrap">
+<div class="two reveal">
+<div class="col">
+<div class="chapter"><b>02</b><i></i>plural · 2022 to present</div>
+<h2 class="h2">From GitOps engine <span class="serif">to agent runtime.</span></h2>
+</div>
+<div class="col" style="gap: 18px"><p class="lede">Plural is an AI-for-infrastructure platform. I joined in 2022. For the features I take on, I own the engineering end to end: technical architecture, frontend, backend, the devops work around them and infrastructure setup with Terraform and Helm.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a class="textlink" href="https://github.com/search?q=org%3Apluralsh+author%3Afloreks+is%3Apr+is%3Amerged&type=pullrequests">every merged PR across the pluralsh org ↗</a><a class="textlink" href="https://github.com/pluralsh/console/pulls?q=is%3Apr+is%3Amerged+author%3Afloreks">in console ↗</a><a class="textlink" href="https://github.com/pluralsh/deployment-operator/pulls?q=is%3Apr+is%3Amerged+author%3Afloreks">in deployment-operator ↗</a></div></div>
+</div>
+
+<div class="glass tilt {{seen.plural}}" data-see="plural" style="border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div class="sheen"></div>
+<span class="eyebrow">gitops engine · measured, published January 2025</span>
+<div class="two" style="align-items: start; gap: 16px 48px">
+<span class="h3">Halving GitOps reconcile time</span>
+<p class="lede" style="font-size: 16px">The deployment operator is Plural's GitOps engine, built on the Argo CD GitOps engine library. I built a large part of it. We replaced cli-utils with a three-SHA cache, wrote a status watcher over the dynamic client and removed races in parallel applies.</p>
+</div>
+<div class="race {{raceCls}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span class="mono" style="font-size: 12px; color: var(--mute)">one average reconcile, in real time</span>
+<button class="btn btn-ghost" dc-onClick="{{runRace}}" disabled="{{raceBusy}}" style="min-height: 44px">{{raceLabel}}</button>
+</div>
+<div class="lane"><span>before · cli-utils</span><div class="track"><i class="runner runner--before"></i></div><span class="t">{{raceT0}}</span></div>
+<div class="lane"><span>after · three-SHA cache</span><div class="track"><i class="runner runner--after"></i></div><span class="t">{{raceT1}}</span></div>
+</div>
+<div>
+<div class="metric"><span class="lbl">Average reconcile</span><div class="bars"><div class="mbar mbar--before" style="width: 100%">2.49 s</div><div class="mbar mbar--after" style="width: 50%">1.24 s</div></div><span class="delta">−50%</span></div>
+<div class="metric"><span class="lbl">Apply</span><div class="bars"><div class="mbar mbar--before" style="width: 100%">1.9 s</div><div class="mbar mbar--after" style="width: 34%">637 ms</div></div><span class="delta">−66%</span></div>
+<div class="metric"><span class="lbl">Console service reconcile</span><div class="bars"><div class="mbar mbar--before" style="width: 100%">6.14 s</div><div class="mbar mbar--after" style="width: 37%">2.24 s</div></div><span class="delta">−63%</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span class="pill pill--on">94.4% cache hit ratio</span><span class="pill pill--on">under 200 Mi memory</span><span class="pill">grey: before · violet: after</span>
+<a class="pr" href="https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/" style="margin-left: auto; min-height: 44px">read my post ↗</a>
+</div>
+</div>
+
+<div class="cards reveal" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2026</span><h3>Agent runtime</h3><p>Built the harness that runs coding agents as isolated pods over the Agent Client Protocol, with MCP and browser sidecars and cloud-to-local runs. For the devbox sandboxes on top of it, added hot-patching of running instances and a one-command local runner.</p>
+<div class="prs"><a class="pr" data-tip="ACP harness for agent communication" href="https://github.com/pluralsh/console/pull/4072">#4072</a><a class="pr" data-tip="MCP server moved into a sidecar" href="https://github.com/pluralsh/console/pull/3586">#3586</a><a class="pr" data-tip="Cloud to local coding agent runs" href="https://github.com/pluralsh/console/pull/3621">#3621</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024-26</span><h3>Model gateway</h3><p>Built a provider-agnostic AI proxy that translates between model API formats, then rewrote it on Bifrost around one OpenAI-compatible router.</p>
+<div class="prs"><a class="pr" data-tip="First AI proxy" href="https://github.com/pluralsh/console/pull/1506">#1506</a><a class="pr" data-tip="Rewrite on Bifrost" href="https://github.com/pluralsh/console/pull/3080">#3080</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024</span><h3>IaC runner</h3><p>Created the original harness that runs Terraform, Ansible and Pulumi as Kubernetes jobs, with an approval flow, step timeouts, plan scanning and managed state. Added stack run and PR automation triggers to the Plural Terraform provider.</p>
+<div class="prs"><a class="pr" data-tip="Stack run harness" href="https://github.com/pluralsh/deployment-operator/pull/171">#171</a><a class="pr" data-tip="Ansible support in the harness" href="https://github.com/pluralsh/deployment-operator/pull/210">#210</a><a class="pr" data-tip="Stack run trigger resource" href="https://github.com/pluralsh/terraform-provider-plural/pull/51">terraform-provider #51</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024-26</span><h3>Cluster connectivity</h3><p>Added JWT proxy authentication and audit logging to the agent-initiated gRPC tunnel that carries cluster API calls, then batched the audit writes.</p>
+<div class="prs"><a class="pr" data-tip="JWT proxy authentication and audit log batching" href="https://github.com/pluralsh/console/pull/3443">#3443</a><a class="pr" data-tip="gRPC agent server exposed on a sub-path" href="https://github.com/pluralsh/console/pull/867">#867</a><a class="pr" data-tip="Audit logging in the tunnel server" href="https://github.com/pluralsh/kubernetes-agent/pull/32">kubernetes-agent #32</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2026</span><h3>Tools that agents query</h3><p>Built the gRPC ToolQuery service and the CloudWatch, Azure Monitor, Dynatrace, Splunk and Jaeger integrations behind it, plus job views, usage metrics and tracing for agent jobs.</p>
+<div class="prs"><a class="pr" data-tip="gRPC ToolQuery service" href="https://github.com/pluralsh/console/pull/3230">#3230</a><a class="pr" data-tip="Usage metrics view" href="https://github.com/pluralsh/console/pull/3767">#3767</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2026</span><h3>Insight priority without an LLM</h3><p>Reworked cluster insight priority and the health score to use fixed rules and whole-word matching instead of an LLM. The fuzzy match it replaced ranked concert-manager like cert-manager, and the old health score scaled with pod count.</p>
+<div class="prs"><a class="pr" data-tip="Insights rework: service context, priority scripting, health score" href="https://github.com/pluralsh/console/pull/4514">#4514</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024-26</span><h3>Cloud bootstrap</h3><p>Worked on the Terraform that provisions Plural management clusters on EKS and GKE: networking, IAM permissions and cluster defaults. Replaced ingress-nginx with Traefik as the default ingress controller.</p>
+<div class="prs"><a class="pr" data-tip="GCP core-infra stack fixes and resource naming" href="https://github.com/pluralsh/bootstrap/pull/93">bootstrap #93</a><a class="pr" data-tip="EKS permissions for add-on scraping" href="https://github.com/pluralsh/bootstrap/pull/80">#80</a><a class="pr" data-tip="ingress-nginx replaced with Traefik" href="https://github.com/pluralsh/bootstrap/pull/198">#198</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2023</span><h3>Cluster API on GCP</h3><p>Added GCP support to Plural's Cluster API bootstrap. In its fork of the Cluster API GCP provider, added workload identity and more cluster options to GKE creation.</p>
+<div class="prs"><a class="pr" data-tip="Workload identity for GKE cluster creation" href="https://github.com/pluralsh/cluster-api-provider-gcp/pull/2">cluster-api-provider-gcp #2</a><a class="pr" data-tip="More GKE cluster creation options" href="https://github.com/pluralsh/cluster-api-provider-gcp/pull/3">#3</a><a class="pr" data-tip="Cluster API bootstrap for GCP" href="https://github.com/pluralsh/plural-artifacts/pull/665">plural-artifacts #665</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2022-23</span><h3>Marketplace, CLI and design system</h3><p>Started on the React side. Rebuilt the onboarding flow and app installer in the marketplace app, added shared components such as the wizard to the design system, and embedded an installer UI in the Plural CLI.</p>
+<div class="prs"><a class="pr" data-tip="Onboarding redesign with app installer" href="https://github.com/pluralsh/plural/pull/846">plural #846</a><a class="pr" data-tip="Wizard component" href="https://github.com/pluralsh/design-system/pull/377">design-system #377</a><a class="pr" data-tip="Embedded UI with installer wizard" href="https://github.com/pluralsh/plural-cli/pull/371">plural-cli #371</a></div></div>
+</div>
+
+<div class="glass tilt" style="border-radius: 26px; padding: 28px">
+<div class="sheen"></div>
+<div class="two" style="align-items: start; gap: 16px 56px">
+<span class="h3">Working with agents, every day</span>
+<p class="lede" style="font-size: 16px">Coding agents are part of how I work every day. I cross-check important decisions across models from different providers, run agents in sandboxes with secrets injected by a proxy, and require approval for changes. Tests and review stay the gate.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-rose"></div>
+<section id="dashboard" data-sec="dashboard" class="section acc-rose">
+<div class="orb" style="width: 520px; height: 520px; left: 10%; top: -260px; background: oklch(0.48 0.2 295); opacity: .2"></div>
+<div class="orb drift" style="width: 640px; height: 640px; right: -200px; top: 200px; background: oklch(0.5 0.19 15); opacity: .34"></div>
+<div class="wrap">
+<div class="two reveal">
+<div class="col">
+<div class="chapter"><b>03</b><i></i>kubernetes dashboard · 2015-26</div>
+<h2 class="h2">Ten years, three architectures, <span class="serif">one dashboard.</span></h2>
+</div>
+<div class="col" style="gap: 18px">
+<p class="lede">I joined Kubernetes Dashboard in November 2015, a few weeks after its first commit, and stayed as a core maintainer and release owner until it was archived in January 2026. Along the way it passed 100M Docker Hub pulls.</p>
+<a href="https://github.com/kubernetes/dashboard" class="textlink">github.com/kubernetes/dashboard ↗</a>
+</div>
+</div>
+
+<div class="cards fan">
+<div class="era"><span class="n">1</span><span class="eyebrow">2015-18 · AngularJS + Go</span><p>Features across every resource view, plus the build tooling.</p></div>
+<div class="era"><span class="n">2</span><span class="eyebrow">2018-21 · Angular rewrite</span><p>Led the migration from AngularJS to Angular.</p></div>
+<div class="era"><span class="n">3</span><span class="eyebrow">2023-25 · multi-module v7</span><p>Co-led the split into modules with Marcin Maciaszczyk.</p></div>
+</div>
+
+<div class="glass tilt {{seen.chart}}" data-see="chart" style="border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div class="sheen"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline">
+<span class="h3">My commits per year</span>
+<span class="mono" style="font-size: 12px; color: var(--mute)">git shortlog · kubernetes/dashboard · 523 total</span>
+</div>
+<div class="chart">
+<sc-for list="{{years}}" as="yr">
+<button class="bar {{yr.cls}}" data-tip="{{yr.title}}" aria-label="{{yr.title}}" dc-onPointerDown="{{yr.down}}" dc-onPointerUp="{{yr.up}}" dc-onPointerLeave="{{yr.up}}" dc-onClick="{{yr.click}}"><span class="v">{{yr.v}}</span><span class="b" style="height: {{yr.h}}px; animation-delay: {{yr.d}}ms"></span><span class="y">{{yr.y}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{archive}}">
+<div class="archive" role="status">Jan 5, 2026 · the one commit of that year: "Add archived status and recommend Headlamp".</div>
+</sc-if>
+<div class="chart-notes" style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="pill">2016 · pagination and detail pages</span><span class="pill">2017 · auth system</span><span class="pill">2018-19 · Angular rewrite</span><span class="pill">2020 · CI/CD overhaul</span><span class="pill">2024 · v7</span><span class="pill">2023-25 · fewer commits, releases 7.0 to 7.14</span>
+</div>
+</div>
+
+<div class="cards four reveal">
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2016-17</span><h3>Server-side pagination, sort and filter</h3><p>Large clusters made list views unusable, so I moved paging, sorting and search for every resource into the backend.</p>
+<div class="prs"><a class="pr" data-tip="Backend pagination refactor" href="https://github.com/kubernetes/dashboard/pull/993">#993</a><a class="pr" data-tip="Backend pagination, rolled out" href="https://github.com/kubernetes/dashboard/pull/1062">#1062</a><a class="pr" data-tip="Frontend pagination" href="https://github.com/kubernetes/dashboard/pull/1073">#1073</a><a class="pr" data-tip="Server-side sorting" href="https://github.com/kubernetes/dashboard/pull/1792">#1792</a><a class="pr" data-tip="Filtering and search" href="https://github.com/kubernetes/dashboard/pull/1875">#1875</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2017-18</span><h3>An auth model for a cluster console</h3><p>Built token login with refresh and expiry, kubeconfig login, encrypted secret sync and permission-aware pages. Also fixed CVE-2018-18264.</p>
+<div class="prs"><a class="pr" data-tip="Login mechanism" href="https://github.com/kubernetes/dashboard/pull/2206">#2206</a><a class="pr" data-tip="Encryption key storage" href="https://github.com/kubernetes/dashboard/pull/2243">#2243</a><a class="pr" data-tip="Token expiration and refresh" href="https://github.com/kubernetes/dashboard/pull/2316">#2316</a><a class="pr" data-tip="Authentication mode flag and kubeconfig login" href="https://github.com/kubernetes/dashboard/pull/2325">#2325</a><a class="pr" data-tip="Permission-based page restrictions" href="https://github.com/kubernetes/dashboard/pull/2639">#2639</a><a class="pr" data-tip="Fix for CVE-2018-18264" href="https://github.com/kubernetes/dashboard/pull/3400">#3400</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2018-20</span><h3>A rewrite without a release freeze</h3><p>Prepared the tooling, brought in the new router and shipped v2.0.0 on April 21, 2020. Then Angular 9, Jest and Cypress.</p>
+<div class="prs"><a class="pr" data-tip="Angular router and error handling" href="https://github.com/kubernetes/dashboard/pull/3615">#3615</a><a class="pr" data-tip="Angular migrated to v9" href="https://github.com/kubernetes/dashboard/pull/4930">#4930</a><a class="pr" data-tip="Unit tests moved from Karma to Jest" href="https://github.com/kubernetes/dashboard/pull/5931">#5931</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2020</span><h3>Polling that stops in background tabs</h3><p>Used the Page Visibility API to pause polling in inactive tabs, which took real load off API servers.</p>
+<div class="prs"><a class="pr" data-tip="Page Visibility API stops background polling" href="https://github.com/kubernetes/dashboard/pull/5107">#5107</a><a class="pr" data-tip="Graph refresh disabled when not visible" href="https://github.com/kubernetes/dashboard/pull/5198">#5198</a><a class="pr" data-tip="Migration to GitHub Actions" href="https://github.com/kubernetes/dashboard/pull/5281">#5281</a></div></div>
+</div>
+
+<div class="glass tilt" style="border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<div class="sheen"></div>
+<div class="two" style="align-items: start; gap: 24px 48px">
+<div class="col" style="gap: 14px">
+<span class="h3">v7: a stateless API behind Kong</span>
+<p class="lede" style="font-size: 16px">The third era split the monolith into independently versioned containers. I made the API stateless, added full proxy mode, generated its schemas and fixed client-side throttling, then ran releases 7.0 to 7.14.</p>
+<div class="prs" style="margin-top: 0"><a class="pr" data-tip="API container made fully stateless" href="https://github.com/kubernetes/dashboard/pull/8708">#8708</a><a class="pr" data-tip="Full proxy mode in the API module" href="https://github.com/kubernetes/dashboard/pull/8766">#8766</a><a class="pr" data-tip="Swagger and GraphQL schemas generated from the API" href="https://github.com/kubernetes/dashboard/pull/8777">#8777</a><a class="pr" data-tip="Verber refactor and client-side throttling fix" href="https://github.com/kubernetes/dashboard/pull/8900">#8900</a><a class="pr" data-tip="In-memory client cache" href="https://github.com/kubernetes/dashboard/pull/9521">#9521</a><a class="pr" data-tip="Cache invalidation from Cache-Control headers" href="https://github.com/kubernetes/dashboard/pull/10205">#10205</a></div>
+</div>
+<div class="diagram">
+<div class="dnode"><span>browser</span><small>user</small></div>
+<span class="darrow" aria-hidden="true">→</span>
+<div class="dnode dnode--gw"><span>kong</span><small>gateway</small></div>
+<span class="darrow" aria-hidden="true">→</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="dnode"><span>web</span><small>angular</small></div>
+<div class="dnode"><span>api</span><small>go · stateless</small></div>
+<div class="dnode"><span>auth</span><small>go</small></div>
+<div class="dnode"><span>metrics-scraper</span><small>go</small></div>
+</div>
+<span class="darrow" aria-hidden="true">→</span>
+<div class="dnode"><span>kube-apiserver</span><small>cluster</small></div>
+</div>
+</div>
+</div>
+
+<div class="two reveal" style="align-items: start">
+<span class="h3">The ending</span>
+<p class="lede">On January 5, 2026 I wrote the archive notice and pointed users to <a href="https://github.com/kubernetes-sigs/headlamp">Headlamp</a>, which continues under SIG-UI. As SIG-UI co-lead I reviewed and merged contributor work, published releases and wrote the SIG's <a href="https://github.com/kubernetes/community/pull/7836">2023 annual report</a>. I moved to emeritus in September 2026. Handing users to a better-staffed successor felt right.</p>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-amber"></div>
+<section id="timeline" data-sec="timeline" class="section acc-amber">
+<div class="orb" style="width: 520px; height: 520px; right: 10%; top: -260px; background: oklch(0.5 0.17 340); opacity: .2"></div>
+<div class="orb drift" style="width: 520px; height: 520px; left: 25%; top: 60px; background: oklch(0.6 0.14 70); opacity: .22"></div>
+<div class="wrap">
+<div class="col reveal" style="max-width: 900px">
+<div class="chapter"><b>04</b><i></i>timeline · java to go</div>
+<h2 class="h2">Thirteen years, <span class="serif">in order.</span></h2>
+</div>
+<div class="tline" aria-hidden="true"></div>
+<div class="jobs four {{seen.timeline}}" data-see="timeline">
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">May 2013 to Apr 2015</span><h3>Transition Technologies</h3><span class="role">Junior Specialist → Specialist</span>
+<p>Windchill customizations for Harman Becker, Hitachi, Qioptiq and Airbus Defense and Space. Built a SAP to Windchill migration tool and later led the Airbus project.</p>
+<div class="density"><span style="background: var(--amber); width: 100%">Java · JEE</span></div></div>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">May 2015 to Nov 2018</span><h3>Fujitsu Poland</h3><span class="role">Development Engineer → Senior Development Engineer</span>
+<p>Kubernetes Dashboard core developer and SIG-UI co-lead. Also upstream Kubernetes commits and OSCM, a JEE cloud services platform.</p>
+<div class="density"><span style="background: var(--rose); width: 100%">AngularJS</span><span style="background: var(--cyan); width: 70%">Go</span><span style="background: var(--amber); width: 34%">Java</span></div></div>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">Dec 2018 to Jun 2022</span><h3>Kubermatic</h3><span class="role">Senior Fullstack Engineer</span>
+<p>The Kubermatic Kubernetes Platform dashboard across roughly ten cloud providers: much of the new cluster creation wizard, Go controllers that deploy Kubernetes Dashboard into user clusters, and Cypress suites per provider in Prow. Meanwhile I kept maintaining Kubernetes Dashboard and shipped its Angular rewrite.</p>
+<div class="density"><span style="background: var(--rose); width: 100%">Angular</span><span style="background: var(--cyan); width: 62%">Go</span><span style="background: var(--pink); width: 48%">Cypress</span></div></div>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">Jul 2022 to present</span><h3>Plural</h3><span class="role">Full Stack Engineer · remote</span>
+<p>Started on the React side in the marketplace app and design system, moved into cluster provisioning, and ended up across the whole platform: console, deployment operator, stacks, AI proxy and the agent runtime.</p>
+<div class="density"><span style="background: var(--cyan); width: 100%">Go</span><span style="background: var(--green); width: 78%">AI agents</span><span style="background: var(--blue); width: 60%">React · TypeScript</span></div></div>
+</div>
+<p class="mono reveal" style="margin: 0; font-size: 13px; line-height: 1.7; color: var(--mute)">B.Sc. Lodz University of Technology, 2010-14 · M.Sc. University of Technical Sciences and Skills in Łódź, 2015-17</p>
+</div>
+</section>
+
+<div class="horizon acc-blue"></div>
+<section id="stack" data-sec="stack" class="section acc-blue">
+<div class="orb" style="width: 520px; height: 520px; left: 12%; top: -260px; background: oklch(0.6 0.14 70); opacity: .16"></div>
+<div class="wrap">
+<div class="two" style="align-items: center">
+<div class="stage3d reveal" aria-hidden="true">
+<div class="plane-wrap">
+<div class="plane l0"><span>ui</span></div>
+<div class="plane l1"><span>api</span></div>
+<div class="plane l2"><span>platform</span></div>
+<div class="plane l3"><span>cloud</span></div>
+</div>
+</div>
+<div class="col reveal">
+<div class="chapter"><b>05</b><i></i>range</div>
+<h2 class="h2">What I <span class="serif">work across.</span></h2>
+<div>
+<div class="tier"><span class="t">platform</span><span class="v">Go operators and controllers, the GitOps engine, the IaC runner.</span></div>
+<div class="tier"><span class="t">cloud</span><span class="v">AWS, GCP and Azure with Terraform. Networking, IAM, workload identity, cross-cluster trust.</span></div>
+<div class="tier"><span class="t">frontend and apis</span><span class="v">React, TypeScript, GraphQL, gRPC. Ten years of Angular on Dashboard.</span></div>
+<div class="tier"><span class="t">architecture</span><span class="v">Co-led Dashboard's split into modules. Rebuilt the AI proxy around one router.</span></div>
+<div class="tier"><span class="t">leadership</span><span class="v">SIG-UI co-lead, release owner from v1.7 to chart 7.14, project lead for Airbus Defense and Space.</span></div>
+<div class="tier"><span class="t">delivery</span><span class="v">GitHub Actions, multi-arch builds, Helm chart releases.</span></div>
+<div class="tier" style="border-bottom: 1px solid var(--line)"><span class="t">security</span><span class="v">Dashboard's auth model, the CVE-2018-18264 fix, Trivy scans on Terraform plans, JWT proxy auth.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-cyan"></div>
+<section id="talks" data-sec="talks" class="section acc-cyan">
+<div class="orb drift" style="width: 480px; height: 480px; right: -120px; top: 120px; background: oklch(0.6 0.13 210); opacity: .2"></div>
+<div class="wrap">
+<div class="col reveal" style="max-width: 900px">
+<div class="chapter"><b>06</b><i></i>talks · writing</div>
+<h2 class="h2">Talks <span class="serif">and writing.</span></h2>
+</div>
+<div class="talks-grid reveal">
+<div>
+<a class="talk" href="https://www.kubermatic.com/resources/kubecon-cloudnativecon-2019-take-a-complete-look-at-the-kubernetes-dashboard/"><span class="when">May 2019</span><div><h3>Deep Dive: Kubernetes UI SIG</h3><p>KubeCon Europe, Barcelona · with Jeffrey Sica</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="talk" href="https://kubernetes.io/blog/2021/03/09/the-evolution-of-kubernetes-dashboard/"><span class="when">Mar 2021</span><div><h3>The Evolution of Kubernetes Dashboard</h3><p>kubernetes.io blog · co-written with Marcin Maciaszczyk</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="talk" href="https://kccnceu2022.sched.com/event/ytpx/"><span class="when">May 2022</span><div><h3>Kubernetes SIG UI: Introduction and Updates</h3><p>KubeCon Europe, Valencia · with Marcin Maciaszczyk and Shu Muto</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="talk" href="https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/" style="border-bottom: 1px solid var(--line)"><span class="when">Jan 2025</span><div><h3>Scaling GitOps: A Deep Dive into the GitOps Engine</h3><p>Plural engineering blog</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+</div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">outside work</span><h3>C++, Windows internals and a Pi cluster</h3><p>Reverse engineering for fun: import and export table hooks, injected assembly, packet interception. Qubic, a Hibernate-like persistence layer for Qt, became my thesis. Later I built a Raspberry Pi cluster running Kubernetes for IoT workloads.</p><div class="prs"><a class="pr" data-tip="Persistence layer for Qt, C++" href="https://github.com/floreks/Qubic">Qubic</a><a class="pr" data-tip="AES written from scratch, C++" href="https://github.com/floreks/AES">AES</a><a class="pr" data-tip="Raspberry Pi cluster on Kubernetes" href="https://github.com/floreks/KubePi">KubePi</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-green"></div>
+<section id="contact" data-sec="contact" class="section acc-green" style="padding-bottom: 100px">
+<div class="orb" style="width: 560px; height: 560px; left: 30%; bottom: -320px; background: oklch(0.55 0.15 150); opacity: .2"></div>
+<div class="wrap">
+<div class="col reveal" style="max-width: 860px">
+<div class="chapter"><b>07</b><i></i>contact</div>
+<h2 class="h2">Get in <span class="serif">touch.</span></h2>
+<p class="lede">Email, LinkedIn and GitHub all reach me. The terminal is here for fun.</p>
+</div>
+<div class="contact-grid">
+<label for="term-in" class="term glass">
+<div class="sheen"></div>
+<div class="panel-head">
+<div class="dots"><span></span><span></span><span></span></div>
+<span class="mono" style="font-size: 12px; color: var(--mute)">floreks@ovigos: ~</span>
+<span class="mono" style="font-size: 12px; color: var(--green)">bash</span>
+</div>
+<div class="term-body" aria-live="polite">
+<sc-for list="{{lines}}" as="ln">
+<p class="tl tl--{{ln.k}}">{{ln.t}}</p>
+</sc-for>
+</div>
+<div class="term-input-row">
+<span style="color: var(--green)">floreks@ovigos:~$</span>
+<input id="term-in" class="term-input" type="text" value="{{cmd}}" dc-onChange="{{onCmd}}" dc-onKeyDown="{{onKey}}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command. Up and down for history, tab to complete.">
+</div>
+</label>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a class="link-card glass" href="mailto:sebastian.florek@ovigos.io"><div class="sheen"></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="mono" style="font-size: 12px; color: var(--mute)">email</span><span class="display" style="font-size: 22px; font-weight: 600; overflow-wrap: anywhere">sebastian.florek@ovigos.io</span></div><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="link-card glass" href="https://github.com/floreks">
+<div class="sheen"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--mute)">github</span><span class="display" style="font-size: 24px; font-weight: 600">@floreks</span></div>
+<svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+</a>
+<a class="link-card glass" href="https://www.linkedin.com/in/floreks">
+<div class="sheen"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--mute)">linkedin</span><span class="display" style="font-size: 24px; font-weight: 600">in/floreks</span></div>
+<svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="position: relative; z-index: 1; padding: 40px 24px 80px; border-top: 1px solid var(--line)">
+<div class="mono" style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; color: var(--mute)">
+<span>© 2026 Sebastian Florek · <a href="https://ovigos.io" style="color: var(--mute); text-decoration: none">ovigos.io</a></span>
+<a href="#top" style="color: var(--mute); min-height: 44px; display: inline-flex; align-items: center">back to top ↑</a>
+</div>
+</footer>
+
+<sc-if value="{{debug}}">
+<div class="fps" role="status">debug mode · {{fps}} fps<br>{{debugNote}}</div>
+</sc-if>
+<sc-if value="{{hasToast}}">
+<div class="toast glass mono acc-green" role="status">{{toast}}</div>
+</sc-if>
+</div>
+</template>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

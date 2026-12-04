@@ -12,6 +12,7 @@ This branch (`gh-pages`) is the deployed site. GitHub Pages serves it as is, wit
 | `app.js` | Page logic: state, the terminal, the animations. |
 | `runtime.js` | Small template runtime with no dependencies. It renders the template against the page state and patches only what changed. |
 | `favicon.png` | Site icon, 512 px. |
+| `fonts/` | Self-hosted fonts (Bricolage Grotesque, Geist, Geist Mono, Instrument Serif) in latin and latin-ext subsets, `fonts.css` that declares them, and their SIL Open Font License texts. |
 | `CNAME` | Custom domain for GitHub Pages. |
 
 ## Run it locally
@@ -39,7 +40,7 @@ Push to `gh-pages`. GitHub Pages publishes the branch within a minute or two.
 
 ## Security
 
-The page ships a Content-Security-Policy that allows only same-origin scripts and Google Fonts. It has no inline scripts, no third-party scripts and no analytics. Keep it that way when editing: new logic goes in `app.js`, not in inline handlers.
+The page ships a Content-Security-Policy that allows only same-origin scripts, styles, fonts and images. It makes no third-party requests: no external scripts, no hosted fonts and no analytics. Keep it that way when editing: new logic goes in `app.js`, not in inline handlers.
 
 ## License
 

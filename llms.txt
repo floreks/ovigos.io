@@ -1,0 +1,26 @@
+# Sebastian Florek
+
+> Senior platform engineer based in central Poland, working remotely. Core maintainer of Kubernetes Dashboard for ten years (2015 to 2026) and SIG-UI co-lead until 2026. At Plural since 2022, building infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on.
+
+The full portfolio is a single page at https://www.ovigos.io/. Its text is present in the HTML without JavaScript.
+
+## Summary
+
+- Thirteen years in software. Go, TypeScript, React, Kubernetes, Helm, Terraform. AWS, GCP and Azure.
+- Kubernetes Dashboard: 100M+ Docker Hub pulls, 140+ releases, three architectures (AngularJS, the Angular rewrite, the multi-module v7).
+- Plural: GitOps engine, IaC runner, model gateway, agent runtime, cloud bootstrap.
+- Measured result: halved average GitOps reconcile time, from 2.49 s to 1.24 s.
+
+## Work
+
+- [Portfolio](https://www.ovigos.io/): projects, dates and linked pull requests
+- [Every merged PR across the pluralsh org](https://github.com/search?q=org%3Apluralsh+author%3Afloreks+is%3Apr+is%3Amerged&type=pullrequests)
+- [Kubernetes Dashboard](https://github.com/kubernetes/dashboard)
+- [Scaling GitOps: A Deep Dive into the GitOps Engine](https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/): the reconcile time work, January 2025
+- [The Evolution of Kubernetes Dashboard](https://kubernetes.io/blog/2021/03/09/the-evolution-of-kubernetes-dashboard/): kubernetes.io blog, March 2021
+
+## Contact
+
+- Email: sebastian.florek@ovigos.io
+- [GitHub](https://github.com/floreks)
+- [LinkedIn](https://www.linkedin.com/in/floreks)

@@ -27,7 +27,7 @@ class Component extends DCLogic {
     this.reduce = false;
     this.state = {
       pods: pods, crash: false, idle: false, intro: true,
-      active: 'top', seen: { about: '', chart: '', plural: '', timeline: '' }, cnt: 0,
+      active: 'top', seen: { about: '', chart: '', plural: '', timeline: '' }, cnt: 1,
       archive: false,
       race: 0, raceBusy: false, raceT0: '', raceT1: '',
       lines: [

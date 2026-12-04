@@ -8,13 +8,14 @@ This branch (`gh-pages`) is the deployed site. GitHub Pages serves it as is, wit
 
 | File | Purpose |
 |---|---|
-| `index.html` | Page markup and styles. The content lives in a `<template>` element. |
+| `index.html` | Page markup and styles. The content lives in a `<template>` element. `<div id="app">` holds a pre-rendered copy of the same content, so crawlers and readers without JavaScript get the full text. The runtime replaces it on load. |
 | `app.js` | Page logic: state, the terminal, the animations. |
 | `runtime.js` | Small template runtime with no dependencies. It renders the template against the page state and patches only what changed. |
 | `favicon.png` | Site icon, 512 px. |
 | `fonts/` | Self-hosted fonts (Bricolage Grotesque, Geist, Geist Mono, Instrument Serif) in latin and latin-ext subsets, `fonts.css` that declares them, and their SIL Open Font License texts. |
 | `og.png` | Social preview image, 1200 × 630 px. |
 | `robots.txt`, `sitemap.xml` | Search engine hints. |
+| `llms.txt` | Plain-text summary for AI agents. Keep its facts in step with the page. |
 | `CNAME` | Custom domain for GitHub Pages. |
 
 ## Run it locally

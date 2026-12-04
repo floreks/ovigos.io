@@ -315,8 +315,529 @@ a{color:#EDEEF2}a:hover{color:#ffffff}
 </style>
 </head>
 <body>
-<noscript><p style="padding: 32px; font-family: system-ui, sans-serif">Sebastian Florek. Sebastian Florek. Kubernetes Dashboard core maintainer for ten years and SIG-UI co-lead. He builds infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on. This page needs JavaScript. Find me at <a href="https://github.com/floreks">github.com/floreks</a>.</p></noscript>
-<div id="app"></div>
+<div id="app">
+
+<div style="position: relative; min-height: 100vh; overflow-x: clip; background: rgb(0, 0, 0); --vel: 0;" class="root ">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><linearGradient id="podglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"></stop><stop offset=".55" stop-color="#ffffff" stop-opacity=".04"></stop><stop offset="1" stop-color="#ffffff" stop-opacity=".12"></stop></linearGradient></defs></svg>
+
+
+<div class="spot2" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+
+
+<svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainf)"></rect></svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<nav aria-label="Sections" class="nav glass acc-white " style="--navacc: var(--blue)">
+<a class="logo display" href="#top">sf<span style="color: var(--blue)">/</span></a>
+<div class="navlinks" style="display: flex; gap: 2px">
+
+<a class="navlink " href="#about">about</a>
+
+<a class="navlink " href="#plural">plural</a>
+
+<a class="navlink " href="#dashboard">dashboard</a>
+
+<a class="navlink " href="#timeline">timeline</a>
+
+<a class="navlink " href="#talks">talks</a>
+
+<a class="navlink " href="#contact">contact</a>
+
+</div>
+</nav>
+
+<nav class="rail" aria-label="Jump to section">
+
+<a class="raildot on" href="#top" aria-label="hero" style="--c: var(--blue)"><i></i><span>hero</span></a>
+
+<a class="raildot " href="#about" aria-label="about" style="--c: var(--cyan)"><i></i><span>about</span></a>
+
+<a class="raildot " href="#plural" aria-label="plural" style="--c: var(--violet)"><i></i><span>plural</span></a>
+
+<a class="raildot " href="#dashboard" aria-label="dashboard" style="--c: var(--rose)"><i></i><span>dashboard</span></a>
+
+<a class="raildot " href="#timeline" aria-label="timeline" style="--c: var(--amber)"><i></i><span>timeline</span></a>
+
+<a class="raildot " href="#stack" aria-label="range" style="--c: var(--blue)"><i></i><span>range</span></a>
+
+<a class="raildot " href="#talks" aria-label="talks" style="--c: var(--cyan)"><i></i><span>talks</span></a>
+
+<a class="raildot " href="#contact" aria-label="contact" style="--c: var(--green)"><i></i><span>contact</span></a>
+
+</nav>
+
+<header id="top" data-sec="top" class="section acc-blue" style="min-height: 920px; display: flex; align-items: center; padding-top: 140px; padding-bottom: 80px">
+<div class="orb drift" style="width: 620px; height: 620px; right: -120px; top: 80px; background: oklch(0.55 0.2 260)"></div>
+<div class="orb" style="width: 420px; height: 420px; left: -140px; bottom: -160px; background: oklch(0.5 0.16 250); opacity: .3"></div>
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; position: relative">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 30px; min-width: 0">
+<div class="chapter rise"><b>00</b><i></i>Senior platform engineer · Central Poland · remote</div>
+<h1 style="margin: 0; display: flex; flex-direction: column" class="display rise d2">
+<span class="name" data-text="Sebastian">Sebastian</span>
+<span class="name" data-text="Florek" style="padding-left: 0.6em">Florek</span>
+</h1>
+<p style="max-width: 46ch" class="lede rise d3"><strong>Ten-year Kubernetes Dashboard maintainer and SIG-UI co-lead.</strong> I build infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px" class="rise d4">
+<span class="pill">full-stack</span><span class="pill">kubernetes tooling</span><span class="pill">agent platforms</span><span class="pill">open-source maintainer</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center" class="rise d5">
+<a class="btn btn-primary magnetic" href="#plural">See the work
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+<a class="btn btn-ghost" href="https://github.com/floreks">github.com/floreks</a>
+</div>
+</div>
+
+<div class="orbit-exit" style="margin: 0 auto">
+<div class="orbit  rise d3">
+<div class="ring ring-b"></div>
+<div class="ring ring-a"></div>
+<div class="ring ring-c"></div>
+<div class="carousel" style="--k: 1">
+<svg class="spokes" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="oklch(0.74 0.15 252)" stroke-width="1.3" stroke-linecap="round">
+<path d="M18 0 L36 0 M11.22 14.07 L22.45 28.14 M-4 17.55 L-8.01 35.1 M-16.22 7.81 L-32.44 15.62 M-16.22 -7.81 L-32.44 -15.62 M-4 -17.55 L-8.01 -35.1 M11.22 -14.07 L22.45 -28.14"></path>
+<circle r="17"></circle>
+</svg>
+
+<div class="podslot" style="transform: rotate(0deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(0deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-1 running. Click to delete, drag to evict." title="portfolio-1 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+<div class="podslot" style="transform: rotate(51.42857142857143deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(-51.42857142857143deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-2 running. Click to delete, drag to evict." title="portfolio-2 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+<div class="podslot" style="transform: rotate(102.85714285714286deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(-102.85714285714286deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-3 running. Click to delete, drag to evict." title="portfolio-3 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+<div class="podslot" style="transform: rotate(154.28571428571428deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(-154.28571428571428deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-4 running. Click to delete, drag to evict." title="portfolio-4 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+<div class="podslot" style="transform: rotate(205.71428571428572deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(-205.71428571428572deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-5 running. Click to delete, drag to evict." title="portfolio-5 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+<div class="podslot" style="transform: rotate(257.14285714285717deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(-257.14285714285717deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-6 running. Click to delete, drag to evict." title="portfolio-6 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+<div class="podslot" style="transform: rotate(308.57142857142856deg) translateX(calc(var(--orbit) * var(--k, 1))) rotate(-308.57142857142856deg)">
+<button class="pod pod--running" aria-label="Pod portfolio-7 running. Click to delete, drag to evict." title="portfolio-7 · running · restarts 0" style="--fx: 0px; --fy: 0px">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon class="shell" points="50,4 86,21.3 94.9,60.2 70,91.4 30,91.4 5.1,60.2 14,21.3"></polygon>
+<polygon class="face-t" points="50,28 70,39 50,50 30,39"></polygon>
+<polygon class="face-l" points="30,39 50,50 50,73 30,62"></polygon>
+<polygon class="face-r" points="70,39 70,62 50,73 50,50"></polygon>
+<path class="edges" d="M50 28 L70 39 L70 62 L50 73 L30 62 L30 39 Z M30 39 L50 50 L70 39 M50 50 L50 73"></path>
+</svg>
+</button>
+</div>
+
+</div>
+<div class="core glass ">
+<div class="sheen"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: center">
+<span class="mono" style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute)">control plane</span>
+<span class="display" style="font-size: 40px; font-weight: 600; letter-spacing: -.03em">7/7</span>
+<span class="mono" style="font-size: 11px; color: var(--mute)">restarts 0</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+
+<div class="horizon acc-cyan"></div>
+<section id="about" data-sec="about" class="section acc-cyan">
+<div class="orb drift" style="width: 520px; height: 520px; left: -160px; top: 120px; background: oklch(0.6 0.13 210); opacity: .32"></div>
+<div class="wrap">
+<div class="two" style="align-items: center">
+<div class="col reveal">
+<div class="chapter"><b>01</b><i></i>about</div>
+<h2 class="h2">From pixels to <span class="serif">Kubernetes API calls.</span></h2>
+<p class="lede">My first job was enterprise Java. Then came browser UI, and I kept moving down the stack: the Go API behind it, operators, a GitOps engine, a Terraform runner and a platform for AI agents. I still care most about boring reliability.</p>
+</div>
+</div>
+<div class="stats reveal" data-see="about">
+<div class="stat"><b>100M+</b><span>Docker Hub pulls, Kubernetes Dashboard</span></div>
+<div class="stat" aria-label="140 plus Kubernetes Dashboard releases"><b>140+</b><span>Dashboard releases</span></div>
+<div class="stat"><b>SIG-UI</b><span>co-lead until 2026</span></div>
+<div class="stat"><b>−50%</b><span>GitOps reconcile time, measured</span></div>
+<div class="stat"><b>13 yrs</b><span>in software</span></div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-violet"></div>
+<section id="plural" data-sec="plural" class="section acc-violet">
+<div class="orb" style="width: 520px; height: 520px; left: 6%; top: -260px; background: oklch(0.6 0.13 210); opacity: .2"></div>
+<div class="orb drift" style="width: 620px; height: 620px; right: -120px; top: 60px; background: oklch(0.48 0.2 295); opacity: .4"></div>
+<div class="wrap">
+<div class="two reveal">
+<div class="col">
+<div class="chapter"><b>02</b><i></i>plural · 2022 to present</div>
+<h2 class="h2">From GitOps engine <span class="serif">to agent runtime.</span></h2>
+</div>
+<div class="col" style="gap: 18px"><p class="lede">Plural is an AI-for-infrastructure platform. I joined in 2022. For the features I take on, I own the engineering end to end: technical architecture, frontend, backend, the devops work around them and infrastructure setup with Terraform and Helm.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a class="textlink" href="https://github.com/search?q=org%3Apluralsh+author%3Afloreks+is%3Apr+is%3Amerged&amp;type=pullrequests">every merged PR across the pluralsh org ↗</a><a class="textlink" href="https://github.com/pluralsh/console/pulls?q=is%3Apr+is%3Amerged+author%3Afloreks">in console ↗</a><a class="textlink" href="https://github.com/pluralsh/deployment-operator/pulls?q=is%3Apr+is%3Amerged+author%3Afloreks">in deployment-operator ↗</a></div></div>
+</div>
+
+<div data-see="plural" style="border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 22px" class="glass tilt ">
+<div class="sheen"></div>
+<span class="eyebrow">gitops engine · measured, published January 2025</span>
+<div class="two" style="align-items: start; gap: 16px 48px">
+<span class="h3">Halving GitOps reconcile time</span>
+<p class="lede" style="font-size: 16px">The deployment operator is Plural's GitOps engine, built on the Argo CD GitOps engine library. I built a large part of it. We replaced cli-utils with a three-SHA cache, wrote a status watcher over the dynamic client and removed races in parallel applies.</p>
+</div>
+<div class="race ">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span class="mono" style="font-size: 12px; color: var(--mute)">one average reconcile, in real time</span>
+<button class="btn btn-ghost" style="min-height: 44px">Run a reconcile</button>
+</div>
+<div class="lane"><span>before · cli-utils</span><div class="track"><i class="runner runner--before"></i></div><span class="t">·</span></div>
+<div class="lane"><span>after · three-SHA cache</span><div class="track"><i class="runner runner--after"></i></div><span class="t">·</span></div>
+</div>
+<div>
+<div class="metric"><span class="lbl">Average reconcile</span><div class="bars"><div class="mbar mbar--before" style="width: 100%">2.49 s</div><div class="mbar mbar--after" style="width: 50%">1.24 s</div></div><span class="delta">−50%</span></div>
+<div class="metric"><span class="lbl">Apply</span><div class="bars"><div class="mbar mbar--before" style="width: 100%">1.9 s</div><div class="mbar mbar--after" style="width: 34%">637 ms</div></div><span class="delta">−66%</span></div>
+<div class="metric"><span class="lbl">Console service reconcile</span><div class="bars"><div class="mbar mbar--before" style="width: 100%">6.14 s</div><div class="mbar mbar--after" style="width: 37%">2.24 s</div></div><span class="delta">−63%</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span class="pill pill--on">94.4% cache hit ratio</span><span class="pill pill--on">under 200 Mi memory</span><span class="pill">grey: before · violet: after</span>
+<a class="pr" href="https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/" style="margin-left: auto; min-height: 44px">read my post ↗</a>
+</div>
+</div>
+
+<div class="cards reveal" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2026</span><h3>Agent runtime</h3><p>Built the harness that runs coding agents as isolated pods over the Agent Client Protocol, with MCP and browser sidecars and cloud-to-local runs. For the devbox sandboxes on top of it, added hot-patching of running instances and a one-command local runner.</p>
+<div class="prs"><a class="pr" data-tip="ACP harness for agent communication" href="https://github.com/pluralsh/console/pull/4072">#4072</a><a class="pr" data-tip="MCP server moved into a sidecar" href="https://github.com/pluralsh/console/pull/3586">#3586</a><a class="pr" data-tip="Cloud to local coding agent runs" href="https://github.com/pluralsh/console/pull/3621">#3621</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024-26</span><h3>Model gateway</h3><p>Built a provider-agnostic AI proxy that translates between model API formats, then rewrote it on Bifrost around one OpenAI-compatible router.</p>
+<div class="prs"><a class="pr" data-tip="First AI proxy" href="https://github.com/pluralsh/console/pull/1506">#1506</a><a class="pr" data-tip="Rewrite on Bifrost" href="https://github.com/pluralsh/console/pull/3080">#3080</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024</span><h3>IaC runner</h3><p>Created the original harness that runs Terraform, Ansible and Pulumi as Kubernetes jobs, with an approval flow, step timeouts, plan scanning and managed state. Added stack run and PR automation triggers to the Plural Terraform provider.</p>
+<div class="prs"><a class="pr" data-tip="Stack run harness" href="https://github.com/pluralsh/deployment-operator/pull/171">#171</a><a class="pr" data-tip="Ansible support in the harness" href="https://github.com/pluralsh/deployment-operator/pull/210">#210</a><a class="pr" data-tip="Stack run trigger resource" href="https://github.com/pluralsh/terraform-provider-plural/pull/51">terraform-provider #51</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024-26</span><h3>Cluster connectivity</h3><p>Added JWT proxy authentication and audit logging to the agent-initiated gRPC tunnel that carries cluster API calls, then batched the audit writes.</p>
+<div class="prs"><a class="pr" data-tip="JWT proxy authentication and audit log batching" href="https://github.com/pluralsh/console/pull/3443">#3443</a><a class="pr" data-tip="gRPC agent server exposed on a sub-path" href="https://github.com/pluralsh/console/pull/867">#867</a><a class="pr" data-tip="Audit logging in the tunnel server" href="https://github.com/pluralsh/kubernetes-agent/pull/32">kubernetes-agent #32</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2026</span><h3>Tools that agents query</h3><p>Built the gRPC ToolQuery service and the CloudWatch, Azure Monitor, Dynatrace, Splunk and Jaeger integrations behind it, plus job views, usage metrics and tracing for agent jobs.</p>
+<div class="prs"><a class="pr" data-tip="gRPC ToolQuery service" href="https://github.com/pluralsh/console/pull/3230">#3230</a><a class="pr" data-tip="Usage metrics view" href="https://github.com/pluralsh/console/pull/3767">#3767</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2026</span><h3>Insight priority without an LLM</h3><p>Reworked cluster insight priority and the health score to use fixed rules and whole-word matching instead of an LLM. The fuzzy match it replaced ranked concert-manager like cert-manager, and the old health score scaled with pod count.</p>
+<div class="prs"><a class="pr" data-tip="Insights rework: service context, priority scripting, health score" href="https://github.com/pluralsh/console/pull/4514">#4514</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2024-26</span><h3>Cloud bootstrap</h3><p>Worked on the Terraform that provisions Plural management clusters on EKS and GKE: networking, IAM permissions and cluster defaults. Replaced ingress-nginx with Traefik as the default ingress controller.</p>
+<div class="prs"><a class="pr" data-tip="GCP core-infra stack fixes and resource naming" href="https://github.com/pluralsh/bootstrap/pull/93">bootstrap #93</a><a class="pr" data-tip="EKS permissions for add-on scraping" href="https://github.com/pluralsh/bootstrap/pull/80">#80</a><a class="pr" data-tip="ingress-nginx replaced with Traefik" href="https://github.com/pluralsh/bootstrap/pull/198">#198</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2023</span><h3>Cluster API on GCP</h3><p>Added GCP support to Plural's Cluster API bootstrap. In its fork of the Cluster API GCP provider, added workload identity and more cluster options to GKE creation.</p>
+<div class="prs"><a class="pr" data-tip="Workload identity for GKE cluster creation" href="https://github.com/pluralsh/cluster-api-provider-gcp/pull/2">cluster-api-provider-gcp #2</a><a class="pr" data-tip="More GKE cluster creation options" href="https://github.com/pluralsh/cluster-api-provider-gcp/pull/3">#3</a><a class="pr" data-tip="Cluster API bootstrap for GCP" href="https://github.com/pluralsh/plural-artifacts/pull/665">plural-artifacts #665</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2022-23</span><h3>Marketplace, CLI and design system</h3><p>Started on the React side. Rebuilt the onboarding flow and app installer in the marketplace app, added shared components such as the wizard to the design system, and embedded an installer UI in the Plural CLI.</p>
+<div class="prs"><a class="pr" data-tip="Onboarding redesign with app installer" href="https://github.com/pluralsh/plural/pull/846">plural #846</a><a class="pr" data-tip="Wizard component" href="https://github.com/pluralsh/design-system/pull/377">design-system #377</a><a class="pr" data-tip="Embedded UI with installer wizard" href="https://github.com/pluralsh/plural-cli/pull/371">plural-cli #371</a></div></div>
+</div>
+
+<div class="glass tilt" style="border-radius: 26px; padding: 28px">
+<div class="sheen"></div>
+<div class="two" style="align-items: start; gap: 16px 56px">
+<span class="h3">Working with agents, every day</span>
+<p class="lede" style="font-size: 16px">Coding agents are part of how I work every day. I cross-check important decisions across models from different providers, run agents in sandboxes with secrets injected by a proxy, and require approval for changes. Tests and review stay the gate.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-rose"></div>
+<section id="dashboard" data-sec="dashboard" class="section acc-rose">
+<div class="orb" style="width: 520px; height: 520px; left: 10%; top: -260px; background: oklch(0.48 0.2 295); opacity: .2"></div>
+<div class="orb drift" style="width: 640px; height: 640px; right: -200px; top: 200px; background: oklch(0.5 0.19 15); opacity: .34"></div>
+<div class="wrap">
+<div class="two reveal">
+<div class="col">
+<div class="chapter"><b>03</b><i></i>kubernetes dashboard · 2015-26</div>
+<h2 class="h2">Ten years, three architectures, <span class="serif">one dashboard.</span></h2>
+</div>
+<div class="col" style="gap: 18px">
+<p class="lede">I joined Kubernetes Dashboard in November 2015, a few weeks after its first commit, and stayed as a core maintainer and release owner until it was archived in January 2026. Along the way it passed 100M Docker Hub pulls.</p>
+<a href="https://github.com/kubernetes/dashboard" class="textlink">github.com/kubernetes/dashboard ↗</a>
+</div>
+</div>
+
+<div class="cards fan">
+<div class="era"><span class="n">1</span><span class="eyebrow">2015-18 · AngularJS + Go</span><p>Features across every resource view, plus the build tooling.</p></div>
+<div class="era"><span class="n">2</span><span class="eyebrow">2018-21 · Angular rewrite</span><p>Led the migration from AngularJS to Angular.</p></div>
+<div class="era"><span class="n">3</span><span class="eyebrow">2023-25 · multi-module v7</span><p>Co-led the split into modules with Marcin Maciaszczyk.</p></div>
+</div>
+
+<div data-see="chart" style="border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 22px" class="glass tilt ">
+<div class="sheen"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline">
+<span class="h3">My commits per year</span>
+<span class="mono" style="font-size: 12px; color: var(--mute)">git shortlog · kubernetes/dashboard · 523 total</span>
+</div>
+<div class="chart">
+
+<button class="bar " data-tip="2015: 11 commits" aria-label="2015: 11 commits"><span class="v">11</span><span class="b" style="height: 14px; animation-delay: 0ms"></span><span class="y">15</span></button>
+
+<button class="bar bar--hi" data-tip="2016: 119 commits · pagination and detail pages" aria-label="2016: 119 commits · pagination and detail pages"><span class="v">119</span><span class="b" style="height: 150px; animation-delay: 330ms"></span><span class="y">16</span></button>
+
+<button class="bar bar--hi" data-tip="2017: 104 commits · auth system" aria-label="2017: 104 commits · auth system"><span class="v">104</span><span class="b" style="height: 131px; animation-delay: 400ms"></span><span class="y">17</span></button>
+
+<button class="bar " data-tip="2018: 34 commits" aria-label="2018: 34 commits"><span class="v">34</span><span class="b" style="height: 43px; animation-delay: 210ms"></span><span class="y">18</span></button>
+
+<button class="bar " data-tip="2019: 44 commits" aria-label="2019: 44 commits"><span class="v">44</span><span class="b" style="height: 55px; animation-delay: 280ms"></span><span class="y">19</span></button>
+
+<button class="bar bar--hi" data-tip="2020: 84 commits · CI/CD overhaul" aria-label="2020: 84 commits · CI/CD overhaul"><span class="v">84</span><span class="b" style="height: 106px; animation-delay: 610ms"></span><span class="y">20</span></button>
+
+<button class="bar " data-tip="2021: 32 commits" aria-label="2021: 32 commits"><span class="v">32</span><span class="b" style="height: 40px; animation-delay: 420ms"></span><span class="y">21</span></button>
+
+<button class="bar " data-tip="2022: 23 commits" aria-label="2022: 23 commits"><span class="v">23</span><span class="b" style="height: 29px; animation-delay: 490ms"></span><span class="y">22</span></button>
+
+<button class="bar " data-tip="2023: 12 commits" aria-label="2023: 12 commits"><span class="v">12</span><span class="b" style="height: 15px; animation-delay: 560ms"></span><span class="y">23</span></button>
+
+<button class="bar bar--hi" data-tip="2024: 47 commits · v7 re-architecture" aria-label="2024: 47 commits · v7 re-architecture"><span class="v">47</span><span class="b" style="height: 59px; animation-delay: 890ms"></span><span class="y">24</span></button>
+
+<button class="bar " data-tip="2025: 12 commits" aria-label="2025: 12 commits"><span class="v">12</span><span class="b" style="height: 15px; animation-delay: 700ms"></span><span class="y">25</span></button>
+
+<button class="bar " data-tip="2026: 1 commit · press and hold" aria-label="2026: 1 commit · press and hold"><span class="v">1</span><span class="b" style="height: 3px; animation-delay: 770ms"></span><span class="y">26</span></button>
+
+</div>
+
+<div class="chart-notes" style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="pill">2016 · pagination and detail pages</span><span class="pill">2017 · auth system</span><span class="pill">2018-19 · Angular rewrite</span><span class="pill">2020 · CI/CD overhaul</span><span class="pill">2024 · v7</span><span class="pill">2023-25 · fewer commits, releases 7.0 to 7.14</span>
+</div>
+</div>
+
+<div class="cards four reveal">
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2016-17</span><h3>Server-side pagination, sort and filter</h3><p>Large clusters made list views unusable, so I moved paging, sorting and search for every resource into the backend.</p>
+<div class="prs"><a class="pr" data-tip="Backend pagination refactor" href="https://github.com/kubernetes/dashboard/pull/993">#993</a><a class="pr" data-tip="Backend pagination, rolled out" href="https://github.com/kubernetes/dashboard/pull/1062">#1062</a><a class="pr" data-tip="Frontend pagination" href="https://github.com/kubernetes/dashboard/pull/1073">#1073</a><a class="pr" data-tip="Server-side sorting" href="https://github.com/kubernetes/dashboard/pull/1792">#1792</a><a class="pr" data-tip="Filtering and search" href="https://github.com/kubernetes/dashboard/pull/1875">#1875</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2017-18</span><h3>An auth model for a cluster console</h3><p>Built token login with refresh and expiry, kubeconfig login, encrypted secret sync and permission-aware pages. Also fixed CVE-2018-18264.</p>
+<div class="prs"><a class="pr" data-tip="Login mechanism" href="https://github.com/kubernetes/dashboard/pull/2206">#2206</a><a class="pr" data-tip="Encryption key storage" href="https://github.com/kubernetes/dashboard/pull/2243">#2243</a><a class="pr" data-tip="Token expiration and refresh" href="https://github.com/kubernetes/dashboard/pull/2316">#2316</a><a class="pr" data-tip="Authentication mode flag and kubeconfig login" href="https://github.com/kubernetes/dashboard/pull/2325">#2325</a><a class="pr" data-tip="Permission-based page restrictions" href="https://github.com/kubernetes/dashboard/pull/2639">#2639</a><a class="pr" data-tip="Fix for CVE-2018-18264" href="https://github.com/kubernetes/dashboard/pull/3400">#3400</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2018-20</span><h3>A rewrite without a release freeze</h3><p>Prepared the tooling, brought in the new router and shipped v2.0.0 on April 21, 2020. Then Angular 9, Jest and Cypress.</p>
+<div class="prs"><a class="pr" data-tip="Angular router and error handling" href="https://github.com/kubernetes/dashboard/pull/3615">#3615</a><a class="pr" data-tip="Angular migrated to v9" href="https://github.com/kubernetes/dashboard/pull/4930">#4930</a><a class="pr" data-tip="Unit tests moved from Karma to Jest" href="https://github.com/kubernetes/dashboard/pull/5931">#5931</a></div></div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">2020</span><h3>Polling that stops in background tabs</h3><p>Used the Page Visibility API to pause polling in inactive tabs, which took real load off API servers.</p>
+<div class="prs"><a class="pr" data-tip="Page Visibility API stops background polling" href="https://github.com/kubernetes/dashboard/pull/5107">#5107</a><a class="pr" data-tip="Graph refresh disabled when not visible" href="https://github.com/kubernetes/dashboard/pull/5198">#5198</a><a class="pr" data-tip="Migration to GitHub Actions" href="https://github.com/kubernetes/dashboard/pull/5281">#5281</a></div></div>
+</div>
+
+<div class="glass tilt" style="border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<div class="sheen"></div>
+<div class="two" style="align-items: start; gap: 24px 48px">
+<div class="col" style="gap: 14px">
+<span class="h3">v7: a stateless API behind Kong</span>
+<p class="lede" style="font-size: 16px">The third era split the monolith into independently versioned containers. I made the API stateless, added full proxy mode, generated its schemas and fixed client-side throttling, then ran releases 7.0 to 7.14.</p>
+<div class="prs" style="margin-top: 0"><a class="pr" data-tip="API container made fully stateless" href="https://github.com/kubernetes/dashboard/pull/8708">#8708</a><a class="pr" data-tip="Full proxy mode in the API module" href="https://github.com/kubernetes/dashboard/pull/8766">#8766</a><a class="pr" data-tip="Swagger and GraphQL schemas generated from the API" href="https://github.com/kubernetes/dashboard/pull/8777">#8777</a><a class="pr" data-tip="Verber refactor and client-side throttling fix" href="https://github.com/kubernetes/dashboard/pull/8900">#8900</a><a class="pr" data-tip="In-memory client cache" href="https://github.com/kubernetes/dashboard/pull/9521">#9521</a><a class="pr" data-tip="Cache invalidation from Cache-Control headers" href="https://github.com/kubernetes/dashboard/pull/10205">#10205</a></div>
+</div>
+<div class="diagram">
+<div class="dnode"><span>browser</span><small>user</small></div>
+<span class="darrow" aria-hidden="true">→</span>
+<div class="dnode dnode--gw"><span>kong</span><small>gateway</small></div>
+<span class="darrow" aria-hidden="true">→</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="dnode"><span>web</span><small>angular</small></div>
+<div class="dnode"><span>api</span><small>go · stateless</small></div>
+<div class="dnode"><span>auth</span><small>go</small></div>
+<div class="dnode"><span>metrics-scraper</span><small>go</small></div>
+</div>
+<span class="darrow" aria-hidden="true">→</span>
+<div class="dnode"><span>kube-apiserver</span><small>cluster</small></div>
+</div>
+</div>
+</div>
+
+<div class="two reveal" style="align-items: start">
+<span class="h3">The ending</span>
+<p class="lede">On January 5, 2026 I wrote the archive notice and pointed users to <a href="https://github.com/kubernetes-sigs/headlamp">Headlamp</a>, which continues under SIG-UI. As SIG-UI co-lead I reviewed and merged contributor work, published releases and wrote the SIG's <a href="https://github.com/kubernetes/community/pull/7836">2023 annual report</a>. I moved to emeritus in September 2026. Handing users to a better-staffed successor felt right.</p>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-amber"></div>
+<section id="timeline" data-sec="timeline" class="section acc-amber">
+<div class="orb" style="width: 520px; height: 520px; right: 10%; top: -260px; background: oklch(0.5 0.17 340); opacity: .2"></div>
+<div class="orb drift" style="width: 520px; height: 520px; left: 25%; top: 60px; background: oklch(0.6 0.14 70); opacity: .22"></div>
+<div class="wrap">
+<div class="col reveal" style="max-width: 900px">
+<div class="chapter"><b>04</b><i></i>timeline · java to go</div>
+<h2 class="h2">Thirteen years, <span class="serif">in order.</span></h2>
+</div>
+<div class="tline" aria-hidden="true"></div>
+<div data-see="timeline" class="jobs four ">
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">May 2013 to Apr 2015</span><h3>Transition Technologies</h3><span class="role">Junior Specialist → Specialist</span>
+<p>Windchill customizations for Harman Becker, Hitachi, Qioptiq and Airbus Defense and Space. Built a SAP to Windchill migration tool and later led the Airbus project.</p>
+<div class="density"><span style="background: var(--amber); width: 100%">Java · JEE</span></div></div>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">May 2015 to Nov 2018</span><h3>Fujitsu Poland</h3><span class="role">Development Engineer → Senior Development Engineer</span>
+<p>Kubernetes Dashboard core developer and SIG-UI co-lead. Also upstream Kubernetes commits and OSCM, a JEE cloud services platform.</p>
+<div class="density"><span style="background: var(--rose); width: 100%">AngularJS</span><span style="background: var(--cyan); width: 70%">Go</span><span style="background: var(--amber); width: 34%">Java</span></div></div>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">Dec 2018 to Jun 2022</span><h3>Kubermatic</h3><span class="role">Senior Fullstack Engineer</span>
+<p>The Kubermatic Kubernetes Platform dashboard across roughly ten cloud providers: much of the new cluster creation wizard, Go controllers that deploy Kubernetes Dashboard into user clusters, and Cypress suites per provider in Prow. Meanwhile I kept maintaining Kubernetes Dashboard and shipped its Angular rewrite.</p>
+<div class="density"><span style="background: var(--rose); width: 100%">Angular</span><span style="background: var(--cyan); width: 62%">Go</span><span style="background: var(--pink); width: 48%">Cypress</span></div></div>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">Jul 2022 to present</span><h3>Plural</h3><span class="role">Senior Platform Engineer · remote</span>
+<p>Started on the React side in the marketplace app and design system, moved into cluster provisioning, and ended up across the whole platform: console, deployment operator, stacks, AI proxy and the agent runtime.</p>
+<div class="density"><span style="background: var(--cyan); width: 100%">Go</span><span style="background: var(--green); width: 78%">AI agents</span><span style="background: var(--blue); width: 60%">React · TypeScript</span></div></div>
+</div>
+<p class="mono reveal" style="margin: 0; font-size: 13px; line-height: 1.7; color: var(--mute)">B.Sc. Lodz University of Technology, 2010-14 · M.Sc. University of Technical Sciences and Skills in Łódź, 2015-17</p>
+</div>
+</section>
+
+<div class="horizon acc-blue"></div>
+<section id="stack" data-sec="stack" class="section acc-blue">
+<div class="orb" style="width: 520px; height: 520px; left: 12%; top: -260px; background: oklch(0.6 0.14 70); opacity: .16"></div>
+<div class="wrap">
+<div class="two" style="align-items: center">
+<div class="stage3d reveal" aria-hidden="true">
+<div class="plane-wrap">
+<div class="plane l0"><span>ui</span></div>
+<div class="plane l1"><span>api</span></div>
+<div class="plane l2"><span>platform</span></div>
+<div class="plane l3"><span>cloud</span></div>
+</div>
+</div>
+<div class="col reveal">
+<div class="chapter"><b>05</b><i></i>range</div>
+<h2 class="h2">What I <span class="serif">work across.</span></h2>
+<div>
+<div class="tier"><span class="t">platform</span><span class="v">Go operators and controllers, the GitOps engine, the IaC runner.</span></div>
+<div class="tier"><span class="t">cloud</span><span class="v">AWS, GCP and Azure with Terraform. Networking, IAM, workload identity, cross-cluster trust.</span></div>
+<div class="tier"><span class="t">frontend and apis</span><span class="v">React, TypeScript, GraphQL, gRPC. Ten years of Angular on Dashboard.</span></div>
+<div class="tier"><span class="t">architecture</span><span class="v">Co-led Dashboard's split into modules. Rebuilt the AI proxy around one router.</span></div>
+<div class="tier"><span class="t">leadership</span><span class="v">SIG-UI co-lead, release owner from v1.7 to chart 7.14, project lead for Airbus Defense and Space.</span></div>
+<div class="tier"><span class="t">delivery</span><span class="v">GitHub Actions, multi-arch builds, Helm chart releases.</span></div>
+<div class="tier" style="border-bottom: 1px solid var(--line)"><span class="t">security</span><span class="v">Dashboard's auth model, the CVE-2018-18264 fix, Trivy scans on Terraform plans, JWT proxy auth.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-cyan"></div>
+<section id="talks" data-sec="talks" class="section acc-cyan">
+<div class="orb drift" style="width: 480px; height: 480px; right: -120px; top: 120px; background: oklch(0.6 0.13 210); opacity: .2"></div>
+<div class="wrap">
+<div class="col reveal" style="max-width: 900px">
+<div class="chapter"><b>06</b><i></i>talks · writing</div>
+<h2 class="h2">Talks <span class="serif">and writing.</span></h2>
+</div>
+<div class="talks-grid reveal">
+<div>
+<a class="talk" href="https://www.kubermatic.com/resources/kubecon-cloudnativecon-2019-take-a-complete-look-at-the-kubernetes-dashboard/"><span class="when">May 2019</span><div><h3>Deep Dive: Kubernetes UI SIG</h3><p>KubeCon Europe, Barcelona · with Jeffrey Sica</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="talk" href="https://kubernetes.io/blog/2021/03/09/the-evolution-of-kubernetes-dashboard/"><span class="when">Mar 2021</span><div><h3>The Evolution of Kubernetes Dashboard</h3><p>kubernetes.io blog · co-written with Marcin Maciaszczyk</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="talk" href="https://kccnceu2022.sched.com/event/ytpx/"><span class="when">May 2022</span><div><h3>Kubernetes SIG UI: Introduction and Updates</h3><p>KubeCon Europe, Valencia · with Marcin Maciaszczyk and Shu Muto</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="talk" href="https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/" style="border-bottom: 1px solid var(--line)"><span class="when">Jan 2025</span><div><h3>Scaling GitOps: A Deep Dive into the GitOps Engine</h3><p>Plural engineering blog</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+</div>
+<div class="card glass tiltable"><div class="sheen"></div><span class="yr">outside work</span><h3>C++, Windows internals and a Pi cluster</h3><p>Reverse engineering for fun: import and export table hooks, injected assembly, packet interception. Qubic, a Hibernate-like persistence layer for Qt, became my thesis. Later I built a Raspberry Pi cluster running Kubernetes for IoT workloads.</p><div class="prs"><a class="pr" data-tip="Persistence layer for Qt, C++" href="https://github.com/floreks/Qubic">Qubic</a><a class="pr" data-tip="AES written from scratch, C++" href="https://github.com/floreks/AES">AES</a><a class="pr" data-tip="Raspberry Pi cluster on Kubernetes" href="https://github.com/floreks/KubePi">KubePi</a></div></div>
+</div>
+</div>
+</section>
+
+<div class="horizon acc-green"></div>
+<section id="contact" data-sec="contact" class="section acc-green" style="padding-bottom: 100px">
+<div class="orb" style="width: 560px; height: 560px; left: 30%; bottom: -320px; background: oklch(0.55 0.15 150); opacity: .2"></div>
+<div class="wrap">
+<div class="col reveal" style="max-width: 860px">
+<div class="chapter"><b>07</b><i></i>contact</div>
+<h2 class="h2">Get in <span class="serif">touch.</span></h2>
+<p class="lede">Email, LinkedIn and GitHub all reach me. The terminal is here for fun.</p>
+</div>
+<div class="contact-grid">
+<label for="term-in" class="term glass">
+<div class="sheen"></div>
+<div class="panel-head">
+<div class="dots"><span></span><span></span><span></span></div>
+<span class="mono" style="font-size: 12px; color: var(--mute)">floreks@ovigos: ~</span>
+<span class="mono" style="font-size: 12px; color: var(--green)">bash</span>
+</div>
+<div class="term-body" aria-live="polite">
+
+<p class="tl tl--dim">Last login: today on ttys001</p>
+
+<p class="tl tl--cmd">whoami</p>
+
+<p class="tl tl--ok">sebastian florek. senior platform engineer. kubernetes dashboard maintainer 2015-26, sig-ui co-lead. builds infrastructure platforms, from control planes to agent runtimes. central poland.</p>
+
+<p class="tl tl--dim">type `help` to look around. up and down for history, tab to complete.</p>
+
+</div>
+<div class="term-input-row">
+<span style="color: var(--green)">floreks@ovigos:~$</span>
+<input id="term-in" class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command. Up and down for history, tab to complete.">
+</div>
+</label>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a class="link-card glass" href="mailto:sebastian.florek@ovigos.io"><div class="sheen"></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="mono" style="font-size: 12px; color: var(--mute)">email</span><span class="display" style="font-size: 22px; font-weight: 600; overflow-wrap: anywhere">sebastian.florek@ovigos.io</span></div><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="link-card glass" href="https://github.com/floreks">
+<div class="sheen"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--mute)">github</span><span class="display" style="font-size: 24px; font-weight: 600">@floreks</span></div>
+<svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+</a>
+<a class="link-card glass" href="https://www.linkedin.com/in/floreks">
+<div class="sheen"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--mute)">linkedin</span><span class="display" style="font-size: 24px; font-weight: 600">in/floreks</span></div>
+<svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer style="position: relative; z-index: 1; padding: 40px 24px 80px; border-top: 1px solid var(--line)">
+<div class="mono" style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; color: var(--mute)">
+<span>© 2026 Sebastian Florek · <a href="https://ovigos.io" style="color: var(--mute); text-decoration: underline; text-underline-offset: 3px">ovigos.io</a></span>
+<a href="#top" style="color: var(--mute); min-height: 44px; display: inline-flex; align-items: center">back to top ↑</a>
+</div>
+</footer>
+
+
+
+</div>
+</div>
 <template id="tpl">
 
 <div class="root {{rootCls}}" dc-onMouseMove="{{onMove}}" dc-onMouseLeave="{{onLeave}}" style="position: relative; min-height: 100vh; overflow-x: clip; background: #000">
@@ -603,7 +1124,7 @@ a{color:#EDEEF2}a:hover{color:#ffffff}
 <div class="job glass tiltable"><div class="sheen"></div><span class="when">Dec 2018 to Jun 2022</span><h3>Kubermatic</h3><span class="role">Senior Fullstack Engineer</span>
 <p>The Kubermatic Kubernetes Platform dashboard across roughly ten cloud providers: much of the new cluster creation wizard, Go controllers that deploy Kubernetes Dashboard into user clusters, and Cypress suites per provider in Prow. Meanwhile I kept maintaining Kubernetes Dashboard and shipped its Angular rewrite.</p>
 <div class="density"><span style="background: var(--rose); width: 100%">Angular</span><span style="background: var(--cyan); width: 62%">Go</span><span style="background: var(--pink); width: 48%">Cypress</span></div></div>
-<div class="job glass tiltable"><div class="sheen"></div><span class="when">Jul 2022 to present</span><h3>Plural</h3><span class="role">Full Stack Engineer · remote</span>
+<div class="job glass tiltable"><div class="sheen"></div><span class="when">Jul 2022 to present</span><h3>Plural</h3><span class="role">Senior Platform Engineer · remote</span>
 <p>Started on the React side in the marketplace app and design system, moved into cluster provisioning, and ended up across the whole platform: console, deployment operator, stacks, AI proxy and the agent runtime.</p>
 <div class="density"><span style="background: var(--cyan); width: 100%">Go</span><span style="background: var(--green); width: 78%">AI agents</span><span style="background: var(--blue); width: 60%">React · TypeScript</span></div></div>
 </div>

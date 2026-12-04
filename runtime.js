@@ -208,6 +208,7 @@
   window.DC = {
     mount: function (Component, tplEl, target, props) {
       var c = new Component(props || {});
+      target.textContent = ''; // replaces the pre-rendered markup
       c.__tree = buildChildren(tplEl.content, target, c.renderVals());
       if (typeof c.componentDidMount === 'function') c.componentDidMount();
       return c;

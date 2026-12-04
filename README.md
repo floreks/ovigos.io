@@ -1,37 +1,46 @@
-## Welcome to GitHub Pages
+# ovigos.io
 
-You can use the [editor on GitHub](https://github.com/floreks/ovigos.io/edit/gh-pages/README.md) to maintain and preview the content for your website in Markdown files.
+Source of [www.ovigos.io](https://www.ovigos.io/), the portfolio page of Sebastian Florek.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+This branch (`gh-pages`) is the deployed site. GitHub Pages serves it as is, with no build step.
 
-### Markdown
+## Files
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+| File | Purpose |
+|---|---|
+| `index.html` | Page markup and styles. The content lives in a `<template>` element. |
+| `app.js` | Page logic: state, the terminal, the animations. |
+| `runtime.js` | Small template runtime with no dependencies. It renders the template against the page state and patches only what changed. |
+| `favicon.png` | Site icon, 512 px. |
+| `CNAME` | Custom domain for GitHub Pages. |
 
-```markdown
-Syntax highlighted code block
+## Run it locally
 
-# Header 1
-## Header 2
-### Header 3
+Any static file server works. The page loads its scripts by relative path, so serve the folder instead of opening `index.html` from disk.
 
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
+```sh
+python3 -m http.server 8000
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+Then open <http://localhost:8000/>.
 
-### Jekyll Themes
+## Deploy
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/floreks/ovigos.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+Push to `gh-pages`. GitHub Pages publishes the branch within a minute or two.
 
-### Support or Contact
+## Template syntax
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+`runtime.js` understands a small set of constructs inside the template:
+
+- `{{ path }}` reads a value returned by `renderVals()` in `app.js`. It is a dotted lookup, never an expression.
+- `<sc-if value="{{ flag }}">` renders its children when the value is truthy.
+- `<sc-for list="{{ items }}" as="item">` repeats its children for each item.
+- `dc-onClick="{{ handler }}"` and similar attributes bind event handlers.
+
+## Security
+
+The page ships a Content-Security-Policy that allows only same-origin scripts and Google Fonts. It has no inline scripts, no third-party scripts and no analytics. Keep it that way when editing: new logic goes in `app.js`, not in inline handlers.
+
+## License
+
+See [LICENSE](LICENSE).

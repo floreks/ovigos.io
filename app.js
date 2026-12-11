@@ -1,9 +1,9 @@
 var SECTIONS = [
   { id: 'top', label: 'hero', c: 'var(--blue)' },
   { id: 'about', label: 'about', c: 'var(--cyan)', nav: 1 },
+  { id: 'timeline', label: 'experience', c: 'var(--amber)', nav: 1 },
   { id: 'plural', label: 'plural', c: 'var(--violet)', nav: 1 },
   { id: 'dashboard', label: 'dashboard', c: 'var(--rose)', nav: 1 },
-  { id: 'timeline', label: 'timeline', c: 'var(--amber)', nav: 1 },
   { id: 'stack', label: 'range', c: 'var(--blue)' },
   { id: 'talks', label: 'talks', c: 'var(--cyan)', nav: 1 },
   { id: 'contact', label: 'contact', c: 'var(--green)', nav: 1 }
@@ -33,7 +33,7 @@ class Component extends DCLogic {
       lines: [
         { t: 'Last login: ' + new Date().toDateString() + ' on ttys001', k: 'dim' },
         { t: 'whoami', k: 'cmd' },
-        { t: 'sebastian florek. senior platform engineer. kubernetes dashboard maintainer 2015-26, sig-ui co-lead. builds infrastructure platforms, from control planes to agent runtimes. central poland.', k: 'ok' },
+        { t: 'sebastian florek. senior platform engineer at plural. kubernetes dashboard maintainer 2015-26, sig-ui co-lead emeritus. builds infrastructure platforms, from control planes to agent runtimes. central poland.', k: 'ok' },
         { t: 'type `help` to look around. up and down for history, tab to complete.', k: 'dim' }
       ],
       cmd: '', toast: '',
@@ -296,7 +296,7 @@ class Component extends DCLogic {
       o('open github|linkedin · clear');
       o('psst, not every command is listed. tab completes.', 'dim');
     }
-    else if (lower === 'whoami') o('sebastian florek. senior platform engineer. kubernetes dashboard maintainer 2015-26, sig-ui co-lead. builds infrastructure platforms, from control planes to agent runtimes. central poland.', 'ok');
+    else if (lower === 'whoami') o('sebastian florek. senior platform engineer at plural. kubernetes dashboard maintainer 2015-26, sig-ui co-lead emeritus. builds infrastructure platforms, from control planes to agent runtimes. central poland.', 'ok');
     else if (lower === 'ls') o('about.txt   contact.yaml   talks.md');
     else if (lower === 'ls -a' || lower === 'ls -la' || lower === 'ls -al') o('.   ..   .secrets   about.txt   contact.yaml   talks.md');
     else if (lower === 'cat about.txt') o('Senior platform engineer based in central Poland.\nCore maintainer of Kubernetes Dashboard, 2015 to 2026. SIG-UI co-lead until 2026.\nGo, TypeScript, React, Kubernetes, Helm, Terraform. AWS, GCP, Azure.\nAt Plural since 2022: GitOps engine, IaC runner, model gateway, agent runtime.');
@@ -322,7 +322,7 @@ class Component extends DCLogic {
     else if (lower === 'open github') o('→ https://github.com/floreks', 'ok');
     else if (lower === 'open linkedin') o('→ https://www.linkedin.com/in/floreks', 'ok');
     else if (lower.indexOf('sudo') === 0) { o('floreks is not in the sudoers file. This incident will be reported.', 'err'); }
-    else if (lower.indexOf('terraform') === 0) o('terraform runs as a kubernetes job here. see section 02.', 'dim');
+    else if (lower.indexOf('terraform') === 0) o('terraform runs as a kubernetes job here. see "IaC runner" under plural.', 'dim');
     else if (lower === 'hello' || lower === 'hi') o('hey. try `whoami`.', 'ok');
     else o(cmd.split(' ')[0] + ': command not found. try `help`.', 'err');
     this.emit(cmd, out);
@@ -353,7 +353,7 @@ class Component extends DCLogic {
     var rise = s.intro ? 'rise' : '';
     return {
       spotlight: this.props.spotlight ?? true,
-      grain: this.props.grain ?? true,
+      grain: this.props.grain ?? false,
       rootCls: (s.debug ? 'debug ' : '') + (s.pulseAll ? 'pulse-all' : ''),
       onMove: function (e) {
         self.lastMove = Date.now();

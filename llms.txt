@@ -1,6 +1,6 @@
 # Sebastian Florek
 
-> Senior platform engineer based in central Poland, working remotely. Core maintainer of Kubernetes Dashboard for ten years (2015 to 2026) and SIG-UI co-lead until 2026. At Plural since 2022, building infrastructure platforms end to end, from control planes and operators to the runtimes AI agents run on.
+> Senior platform engineer at Plural, based in central Poland and working remotely. Builds GitOps tooling and runtimes for coding agents. Previously maintained Kubernetes Dashboard for ten years (2015 to 2026) and co-led SIG-UI until 2026, now emeritus.
 
 The full portfolio is a single page at https://www.ovigos.io/. Its text is present in the HTML without JavaScript.
 
@@ -8,7 +8,7 @@ The full portfolio is a single page at https://www.ovigos.io/. Its text is prese
 
 - Thirteen years in software. Go, TypeScript, React, Kubernetes, Helm, Terraform. AWS, GCP and Azure.
 - Kubernetes Dashboard: 100M+ Docker Hub pulls, 140+ releases, three architectures (AngularJS, the Angular rewrite, the multi-module v7).
-- Plural: GitOps engine, IaC runner, model gateway, agent runtime, cloud bootstrap.
+- Plural (since 2022): GitOps engine, IaC runner, model gateway, agent runtime, cluster connectivity and provisioning.
 - Measured result: halved average GitOps reconcile time, from 2.49 s to 1.24 s.
 
 ## Work

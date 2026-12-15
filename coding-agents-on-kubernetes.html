@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src https://www.ovigos.io/robots.txt; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Running coding agents on Kubernetes · Sebastian Florek</title>
+    <meta
+      name="description"
+      content="Inside Plural’s coding agent runtime. Sebastian Florek explains pod isolation, MCP and browser sidecars, local runs and access to logs, metrics and traces."
+    />
+    <link rel="canonical" href="https://www.ovigos.io/coding-agents-on-kubernetes.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Running coding agents on Kubernetes · Sebastian Florek" />
+    <meta
+      property="og:description"
+      content="Inside Plural’s coding agent runtime. Sebastian Florek explains pod isolation, MCP and browser sidecars, local runs and access to logs, metrics and traces."
+    />
+    <meta property="og:url" content="https://www.ovigos.io/coding-agents-on-kubernetes.html" />
+    <meta property="og:image" content="https://www.ovigos.io/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Sebastian Florek, Senior Platform Engineer. Exploded view of a Kubernetes pod."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.ovigos.io/coding-agents-on-kubernetes.html#article",
+        "url": "https://www.ovigos.io/coding-agents-on-kubernetes.html",
+        "headline": "Running coding agents on Kubernetes",
+        "description": "Inside Plural’s coding agent runtime. Sebastian Florek explains pod isolation, MCP and browser sidecars, local runs and access to logs, metrics and traces.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.ovigos.io/#sebastian",
+          "name": "Sebastian Florek",
+          "url": "https://www.ovigos.io/"
+        }
+      }
+    </script>
+    <meta name="theme-color" content="#090e19" />
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="favicon.png?v=2" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="study.css" />
+  </head>
+  <body id="sf" class="study">
+    <header class="wrap">
+      <a class="brand" href="https://www.ovigos.io/" aria-label="Sebastian Florek, portfolio"
+        ><svg width="35" height="33" viewBox="0 0 36 34" fill="none" aria-hidden="true">
+          <path d="M1 22l17 9 17-9-17-9Z" fill="#3268ff" />
+          <path d="M1 16l17 9 17-9-17-9Z" fill="#74a2ff" stroke="#090e19" stroke-width="2" />
+          <path d="M1 10l17 9 17-9-17-9Z" fill="#c5e1ff" stroke="#090e19" stroke-width="2" /></svg
+        >Sebastian Florek</a
+      >
+      <div class="opts">
+        <a class="cvLink" href="Sebastian-Florek.pdf" download aria-label="Download CV (PDF, 2 pages)"
+          >CV ↓</a
+        >
+        <a class="mail" href="mailto:sebastian.florek@ovigos.io">Email me <span>↗</span></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <article>
+        <div class="study-lead">
+          <div>
+            <div class="chapter"><span>02</span> Plural &nbsp;/&nbsp; Agent runtime</div>
+            <h1>Running coding agents <i>on Kubernetes.</i></h1>
+            <p>
+              A coding agent can edit a UI in a checkout. To see the result, it needs a browser. At Plural, I
+              helped build the Kubernetes runtime that gives each run its own workspace and tools.
+            </p>
+          </div>
+          <figure class="pod-map">
+            <figcaption class="eyebrow">One isolated pod per run</figcaption>
+            <div class="pod-outline">
+              <div class="process"><strong>Coding agent</strong><small>ACP harness</small></div>
+              <div class="sidecar"><strong>MCP server</strong><small>Sidecar</small></div>
+              <div class="sidecar"><strong>Browser</strong><small>Sidecar</small></div>
+            </div>
+          </figure>
+        </div>
+        <section>
+          <h2>What belongs in the pod?</h2>
+          <div>
+            <p>
+              Take a UI change that looks fine in the source but breaks on a narrow screen. A browser
+              alongside the agent lets it inspect the rendered page while it works. I added the browser and
+              the Model Context Protocol (MCP) server as sidecars. They run in separate containers in the same
+              pod as the agent.
+            </p>
+            <p>
+              There are two conversations here. The
+              <a href="https://github.com/pluralsh/console/pull/4072">Agent Client Protocol harness</a>
+              handles communication with the agent. The
+              <a href="https://github.com/pluralsh/console/pull/3586">MCP sidecar</a> gives the agent access
+              to tools. Keeping those roles separate lets us change a tool without changing how a client talks
+              to the agent.
+            </p>
+          </div>
+        </section>
+        <section>
+          <h2>Where did the request fail?</h2>
+          <div>
+            <p>
+              A browser can show that a request failed. The next clue might be a service log, a spike in a
+              metric or one slow span in a trace.
+            </p>
+            <p>
+              I wrote a
+              <a href="https://github.com/pluralsh/console/pull/3230">gRPC service called ToolQuery</a> so
+              agents could query those signals across CloudWatch, Azure Monitor, Dynatrace, Splunk and Jaeger.
+              The service gives agents a common entry point even when different teams use different
+              observability tools.
+            </p>
+          </div>
+        </section>
+        <section>
+          <h2>Taking a run local</h2>
+          <div>
+            <p>
+              Sometimes I want to step through a change myself. I added support for
+              <a href="https://github.com/pluralsh/console/pull/3621"
+                >moving a run from the cloud to a local machine</a
+              >, a one-command local runner and hot patches for running devboxes.
+            </p>
+            <p>
+              In my own workflow, I run agents in sandboxes and pass secrets through a proxy. I review changes
+              before approving them. When a decision matters, I also ask a model from another provider to
+              challenge it and check the answer against the tests.
+            </p>
+          </div>
+        </section>
+      </article>
+      <nav class="study-nav" aria-label="Related work">
+        <a href="https://www.ovigos.io/#plural">← Explore the pod</a>
+        <a href="gitops-reconciliation.html">Halving GitOps reconciliation time at Plural →</a>
+      </nav>
+    </main>
+  </body>
+</html>

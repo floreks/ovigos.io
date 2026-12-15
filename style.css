@@ -9,6 +9,7 @@ html {
 body,
 h1,
 h2,
+.archive h3,
 p,
 figure,
 figcaption {
@@ -200,7 +201,8 @@ figcaption,
   box-shadow: 0 0 12px #3672ff;
 }
 h1,
-h2 {
+h2,
+.archive h3 {
   font-family: Newsreader, Georgia, serif;
   font-weight: 400;
   line-height: 0.96;
@@ -213,7 +215,8 @@ h1 {
   line-height: 0.83;
 }
 h1 span,
-h2 i {
+h2 i,
+.archive h3 i {
   color: var(--blue);
 }
 h2 {
@@ -419,6 +422,10 @@ figcaption {
 }
 .insbody {
   flex: 1;
+}
+.insbody .study-link {
+  display: block;
+  width: fit-content;
 }
 .insbody p {
   max-width: 66ch;
@@ -644,7 +651,7 @@ figcaption {
 .archive > div:first-child {
   width: 44%;
 }
-.archive h2 {
+.archive h3 {
   font-size: clamp(60px, 8.4vw, 110px);
   line-height: 0.86;
 }
@@ -964,10 +971,10 @@ footer h2 {
   .ledger {
     margin-top: 32px;
   }
-  .archive h2 br {
+  .archive h3 br {
     display: none;
   }
-  .archive h2 {
+  .archive h3 {
     font-size: clamp(48px, 12vw, 70px);
   }
   .archive p {
@@ -1108,7 +1115,7 @@ footer h2 {
   .benchfoot {
     display: grid;
   }
-  .archive h2 {
+  .archive h3 {
     line-height: 0.98;
   }
   .chapter {
@@ -1126,9 +1133,6 @@ footer h2 {
   }
   .band {
     padding: 38px 0;
-  }
-  .story .chapter {
-    flex-wrap: wrap;
   }
   .inshead {
     display: block;
@@ -1304,7 +1308,7 @@ body {
   right: 0;
   transform: none;
 }
-#sf .archive h2 {
+#sf .archive h3 {
   letter-spacing: -0.048em;
 }
 .hero .role {
@@ -1724,7 +1728,7 @@ html:not(.js) .machine * {
 #sf .skip:focus {
   z-index: 15;
 }
-.archive h2 {
+.archive h3 {
   line-height: 0.92;
 }
 .jobs summary span {
@@ -1782,7 +1786,7 @@ html:not(.js) .machine * {
     flex: 0 0 100%;
     justify-content: space-between;
   }
-  #sf .chapter {
+  #sf .chapter:has(time) {
     flex-wrap: wrap;
   }
   #sf .chapter time {
@@ -1837,6 +1841,7 @@ html:not(.js) .machine * {
       .bench,
       .ledger,
       .profiles,
+      .study-link,
       #term,
       .end,
       .refs,
@@ -1864,6 +1869,7 @@ html:not(.js) .machine * {
   }
   #sf h1,
   #sf h2,
+  #sf .archive h3,
   #sf .contact a {
     font-size: 21pt;
     line-height: 1.1;

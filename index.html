@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; connect-src https://www.ovigos.io/robots.txt; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
-      content="Senior Platform Engineer at Plural. I build Go controllers, GitOps tools and infrastructure for coding agents. I spent ten years on Kubernetes Dashboard."
+      content="Sebastian Florek, Senior Platform Engineer at Plural. I build Go controllers and GitOps tools. Former Kubernetes Dashboard maintainer and SIG UI co-lead."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sebastian Florek · Senior Platform Engineer, Kubernetes &amp; Go" />
     <meta
       property="og:description"
-      content="Senior Platform Engineer at Plural. I build Go controllers, GitOps tools and infrastructure for coding agents. I spent ten years on Kubernetes Dashboard."
+      content="Sebastian Florek, Senior Platform Engineer at Plural. I build Go controllers and GitOps tools. Former Kubernetes Dashboard maintainer and SIG UI co-lead."
     />
     <meta property="og:url" content="https://www.ovigos.io/" />
     <meta property="og:image" content="https://www.ovigos.io/og.png" />
@@ -31,24 +31,54 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
+        "@type": "ProfilePage",
+        "@id": "https://www.ovigos.io/#profile",
         "name": "Sebastian Florek",
         "url": "https://www.ovigos.io/",
-        "jobTitle": "Senior Platform Engineer",
-        "description": "Senior Platform Engineer at Plural. I build Go controllers, GitOps tools and infrastructure for coding agents. I spent ten years on Kubernetes Dashboard.",
-        "worksFor": { "@type": "Organization", "name": "Plural", "url": "https://www.plural.sh/" },
-        "address": { "@type": "PostalAddress", "addressCountry": "PL" },
-        "sameAs": ["https://github.com/floreks", "https://www.linkedin.com/in/floreks"],
-        "knowsAbout": [
-          "Kubernetes",
-          "Go",
-          "TypeScript",
-          "React",
-          "Terraform",
-          "Helm",
-          "GitOps",
-          "Platform engineering",
-          "AI agent infrastructure"
+        "mainEntity": {
+          "@id": "https://www.ovigos.io/#sebastian",
+          "@type": "Person",
+          "name": "Sebastian Florek",
+          "url": "https://www.ovigos.io/",
+          "jobTitle": "Senior Platform Engineer",
+          "description": "Sebastian Florek, Senior Platform Engineer at Plural. I build Go controllers and GitOps tools. Former Kubernetes Dashboard maintainer and SIG UI co-lead.",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Plural",
+            "url": "https://www.plural.sh/"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "PL"
+          },
+          "sameAs": [
+            "https://github.com/floreks",
+            "https://www.linkedin.com/in/floreks"
+          ],
+          "knowsAbout": [
+            "Kubernetes",
+            "Go",
+            "TypeScript",
+            "React",
+            "Terraform",
+            "Helm",
+            "GitOps",
+            "Platform engineering",
+            "AI agent infrastructure"
+          ],
+          "alternateName": "floreks"
+        },
+        "hasPart": [
+          {
+            "@type": "Article",
+            "@id": "https://www.ovigos.io/gitops-reconciliation.html#article",
+            "url": "https://www.ovigos.io/gitops-reconciliation.html"
+          },
+          {
+            "@type": "Article",
+            "@id": "https://www.ovigos.io/coding-agents-on-kubernetes.html#article",
+            "url": "https://www.ovigos.io/coding-agents-on-kubernetes.html"
+          }
         ]
       }
     </script>
@@ -94,8 +124,8 @@
             <h1>Sebastian <br />Florek<span aria-hidden="true">.</span></h1>
             <p class="role">Senior Platform Engineer at <a href="#career">Plural</a></p>
             <p class="intro">
-              I build Go controllers, GitOps tools and Kubernetes infrastructure for coding agents. I spent
-              ten years on Kubernetes Dashboard and co-led SIG&nbsp;UI.
+              I build Go controllers, GitOps tools and Kubernetes infrastructure for coding agents.
+              I spent ten years on Kubernetes Dashboard and co-led Kubernetes SIG&nbsp;UI.
             </p>
             <a class="proof" href="#work"
               ><b>2.49 s <i>→</i> 1.24 s</b><span>Average GitOps reconcile <em>↓</em></span></a
@@ -1420,7 +1450,7 @@
         </section>
         <section class="wrap inspector" id="plural" tabindex="-1" aria-label="Explore the runtime">
           <div class="inshead">
-            <h2 class="eyebrow">Inside the runtime</h2>
+            <h2 class="eyebrow">Inside the coding agent runtime</h2>
             <div class="selectors" role="group" aria-label="Inspect a component">
               <button data-pick="0" aria-pressed="true">Pod</button
               ><button data-pick="1" aria-pressed="false">Agent</button
@@ -1433,6 +1463,9 @@
               support for local runs.
             </p>
             <a class="source" href="https://github.com/pluralsh/console/pull/4072">Agent harness · #4072 ↗</a>
+            <a class="source study-link" href="coding-agents-on-kubernetes.html"
+              >Coding agents on Kubernetes →</a
+            >
           </div>
         </section>
         <div class="wrap runtimeNotes">
@@ -1475,6 +1508,7 @@
                 conditions in parallel updates. In our benchmark, average reconciliation time fell from 2.49
                 to 1.24 seconds.
               </p>
+              <a class="source study-link" href="gitops-reconciliation.html">Read the GitOps case study →</a>
             </div>
             <div class="fraction">
               <strong id="percent">−50%</strong><span id="what">Average reconcile time</span>
@@ -1507,7 +1541,7 @@
             <div class="benchfoot">
               <span id="saving" aria-live="polite">1.25 s saved per reconcile</span
               ><a class="source" href="https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/"
-                >Read my engineering post ↗</a
+                >Read the engineering post ↗</a
               >
             </div>
           </div>
@@ -1631,14 +1665,14 @@
       </section>
       <section id="dashboard" class="band story">
         <div class="wrap">
-          <div class="chapter"><span>02</span> Kubernetes Dashboard <time>Nov 2015 to Jan 2026</time></div>
+          <h2 class="chapter"><span>02</span> Former Kubernetes Dashboard maintainer and SIG UI co-lead</h2>
           <div class="pair archive">
             <div>
-              <h2>My last <br /><i>commit.</i></h2>
+              <h3>My last <br /><i>commit.</i></h3>
               <p>
                 I started contributing to Kubernetes Dashboard in November 2015 and later became a maintainer
                 and release owner. Over ten years, the project shipped 140+ releases and passed 100 million
-                Docker Hub pulls. My last change was the archive notice.
+                Docker Hub pulls. My last change was the archive notice in January 2026.
               </p>
               <p>
                 <a href="https://github.com/kubernetes-sigs/headlamp">Headlamp</a> had more people to support

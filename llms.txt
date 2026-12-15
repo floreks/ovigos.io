@@ -10,6 +10,11 @@
 - Kubernetes Dashboard, November 2015 to January 2026. Contributor, then maintainer and release owner. Led the Angular rewrite and co-led the split into modules.
 - Former Kubernetes SIG UI co-lead, emeritus since September 2026. Shared the 2021 Kubernetes Contributor Award for SIG UI with Marcin Maciaszczyk.
 
+## Case studies
+
+- [Halving GitOps reconciliation time at Plural](https://www.ovigos.io/gitops-reconciliation.html)
+- [Running coding agents on Kubernetes](https://www.ovigos.io/coding-agents-on-kubernetes.html)
+
 ## Links
 
 - [CV, two-page PDF](https://www.ovigos.io/Sebastian-Florek.pdf)

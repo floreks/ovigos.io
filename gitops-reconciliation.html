@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src https://www.ovigos.io/robots.txt; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Halving GitOps reconciliation time at Plural · Sebastian Florek</title>
+    <meta
+      name="description"
+      content="How a resource cache and a Kubernetes status watcher cut average reconciliation time from 2.49 to 1.24 seconds in Plural’s deployment operator benchmark."
+    />
+    <link rel="canonical" href="https://www.ovigos.io/gitops-reconciliation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Halving GitOps reconciliation time at Plural · Sebastian Florek" />
+    <meta
+      property="og:description"
+      content="How a resource cache and a Kubernetes status watcher cut average reconciliation time from 2.49 to 1.24 seconds in Plural’s deployment operator benchmark."
+    />
+    <meta property="og:url" content="https://www.ovigos.io/gitops-reconciliation.html" />
+    <meta property="og:image" content="https://www.ovigos.io/og.png" />
+    <meta
+      property="og:image:alt"
+      content="Sebastian Florek, Senior Platform Engineer. Exploded view of a Kubernetes pod."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.ovigos.io/gitops-reconciliation.html#article",
+        "url": "https://www.ovigos.io/gitops-reconciliation.html",
+        "headline": "Halving GitOps reconciliation time at Plural",
+        "description": "How a resource cache and a Kubernetes status watcher cut average reconciliation time from 2.49 to 1.24 seconds in Plural’s deployment operator benchmark.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.ovigos.io/#sebastian",
+          "name": "Sebastian Florek",
+          "url": "https://www.ovigos.io/"
+        }
+      }
+    </script>
+    <meta name="theme-color" content="#090e19" />
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="favicon.png?v=2" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="study.css" />
+  </head>
+  <body id="sf" class="study">
+    <header class="wrap">
+      <a class="brand" href="https://www.ovigos.io/" aria-label="Sebastian Florek, portfolio"
+        ><svg width="35" height="33" viewBox="0 0 36 34" fill="none" aria-hidden="true">
+          <path d="M1 22l17 9 17-9-17-9Z" fill="#3268ff" />
+          <path d="M1 16l17 9 17-9-17-9Z" fill="#74a2ff" stroke="#090e19" stroke-width="2" />
+          <path d="M1 10l17 9 17-9-17-9Z" fill="#c5e1ff" stroke="#090e19" stroke-width="2" /></svg
+        >Sebastian Florek</a
+      >
+      <div class="opts">
+        <a class="cvLink" href="Sebastian-Florek.pdf" download aria-label="Download CV (PDF, 2 pages)"
+          >CV ↓</a
+        >
+        <a class="mail" href="mailto:sebastian.florek@ovigos.io">Email me <span>↗</span></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <article>
+        <div class="study-lead">
+          <div>
+            <div class="chapter"><span>01</span> Plural &nbsp;/&nbsp; GitOps</div>
+            <h1>Halving GitOps <i>reconciliation time.</i></h1>
+            <p>
+              Our deployment operator used to apply 56 resources for the Console service on every pass. What
+              if nothing had changed?
+            </p>
+          </div>
+          <figure class="comparison">
+            <figcaption class="eyebrow">Average reconcile time</figcaption>
+            <div>Cache off <strong>2.49 s</strong></div>
+            <div>Cache on <strong>1.24 s</strong></div>
+            <p class="micro">Plural · January 2025</p>
+          </figure>
+        </div>
+        <section>
+          <h2>When can we skip an apply?</h2>
+          <div>
+            <p>
+              Plural runs a deployment operator in each cluster. Even when Git stayed quiet, the operator kept
+              sending objects to the Kubernetes API. Each apply could also trigger admission webhooks. Adding
+              more workers would still leave the cluster doing that work.
+            </p>
+            <p>
+              I added resource caching and a status watcher, and fixed races between parallel updates. The
+              tricky part was deciding when the cache was safe to trust.
+            </p>
+          </div>
+        </section>
+        <section>
+          <h2>Two ways to fall out of sync</h2>
+          <div>
+            <p>
+              Imagine a Deployment with three replicas. Someone commits a change to five in Git. The manifest
+              hash changes, so the operator applies the new version.
+            </p>
+            <p>
+              Now imagine someone scales it to five directly in the cluster. Git still says three. A cache
+              keyed only by the manifest would miss the change. Our watcher tracks the live object too. When
+              its hash differs from the last applied state, the operator reconciles it on the next pass.
+            </p>
+            <p>
+              We shared one watch per resource type. If the connection dropped, the watcher could resume from
+              the last resource version it had seen.
+            </p>
+          </div>
+        </section>
+        <section>
+          <h2>What changed in the benchmark?</h2>
+          <div>
+            <p>
+              We ran the operator with caching off and on. Across the cluster, an average reconciliation took
+              1.25 seconds less. I also looked at Console separately because it manages so many custom
+              resource definitions.
+            </p>
+            <table>
+              <caption>
+                Plural deployment operator · January 2025
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Operation</th>
+                  <th scope="col">Cache off</th>
+                  <th scope="col">Cache on</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Average reconcile</th>
+                  <td>2.49 s</td>
+                  <td>1.24 s</td>
+                </tr>
+                <tr>
+                  <th scope="row">Apply</th>
+                  <td>1.9 s</td>
+                  <td>637 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">Console reconcile</th>
+                  <td>6.14 s</td>
+                  <td>2.24 s</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              The cache hit rate was 94.4%. Memory stayed below 200 MiB. The operator still spent some of
+              those 637 milliseconds setting up the client and checking the namespace.
+            </p>
+            <p>
+              I worked with Łukasz Zajączkowski, Michael Guarino and Marcin Maciaszczyk on the design,
+              implementation and
+              <a href="https://www.plural.sh/blog/scaling-a-custom-gitops-engine-at-plural/"
+                >original engineering post</a
+              >.
+            </p>
+          </div>
+        </section>
+      </article>
+      <nav class="study-nav" aria-label="Related work">
+        <a href="https://www.ovigos.io/#work">← View the GitOps benchmark</a>
+        <a href="coding-agents-on-kubernetes.html">Running coding agents on Kubernetes →</a>
+      </nav>
+    </main>
+  </body>
+</html>

@@ -1,18 +1,18 @@
 # Sebastian Florek
 
-> Senior platform engineer at Plural, based in central Poland and working remotely. Builds GitOps tooling and runtimes for coding agents. Previously maintained Kubernetes Dashboard for ten years (2015 to 2026) and co-led SIG-UI until 2026, now emeritus.
+> Sebastian Florek is a Senior Platform Engineer at Plural. He works remotely from Central Poland. He builds Go controllers, GitOps tools and Kubernetes infrastructure for coding agents.
 
-The full portfolio is a single page at https://www.ovigos.io/. Its text is present in the HTML without JavaScript.
+## Selected work
 
-## Summary
+- Plural, July 2022 to present. Previously Fullstack Engineer. Owned the core infrastructure-as-code logic for running Terraform, Ansible and Pulumi as Kubernetes Jobs.
+- Contributed resource caching, a status watcher and race fixes to Plural’s deployment operator. Average reconciliation time fell from 2.49 s to 1.24 s in the January 2025 benchmark.
+- Helped build the coding agent runtime for isolated Kubernetes pods. Added MCP and browser sidecars and support for local runs.
+- Kubernetes Dashboard, November 2015 to January 2026. Contributor, then maintainer and release owner. Led the Angular rewrite and co-led the split into modules.
+- Former Kubernetes SIG UI co-lead, emeritus since September 2026. Shared the 2021 Kubernetes Contributor Award for SIG UI with Marcin Maciaszczyk.
 
-- Thirteen years in software. Go, TypeScript, React, Kubernetes, Helm, Terraform. AWS, GCP and Azure.
-- Kubernetes Dashboard: 100M+ Docker Hub pulls, 140+ releases, three architectures (AngularJS, the Angular rewrite, the multi-module v7).
-- Plural (since 2022): GitOps engine, IaC runner, model gateway, agent runtime, cluster connectivity and provisioning.
-- Measured result: halved average GitOps reconcile time, from 2.49 s to 1.24 s.
+## Links
 
-## Work
-
+- [CV, two-page PDF](https://www.ovigos.io/Sebastian-Florek.pdf)
 - [Portfolio](https://www.ovigos.io/): projects, dates and linked pull requests
 - [Every merged PR across the pluralsh org](https://github.com/search?q=org%3Apluralsh+author%3Afloreks+is%3Apr+is%3Amerged&type=pullrequests)
 - [Kubernetes Dashboard](https://github.com/kubernetes/dashboard)
